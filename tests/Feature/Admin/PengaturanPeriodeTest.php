@@ -332,7 +332,7 @@ test('AB-11: dashboard admin menampilkan label periode dan pengingat saat period
     $resBeda->assertStatus(200);
     $resBeda->assertSee('Periode aktif: Genap 2025/2026');
     $resBeda->assertSee('Pengingat Periode Akademik');
-    $resBeda->assertSee('Sepertinya sudah masuk semester Ganjil');
+    $resBeda->assertSee('Sudah masuk semester Ganjil (2026/2027).');
     $resBeda->assertSee(route('admin.pengaturan-periode.index'));
 });
 

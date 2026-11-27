@@ -15,21 +15,21 @@
             @endif
 
             <!-- Header Ringkas Admin (Emerald Primer) -->
-            <div class="bg-emerald-700 dark:bg-emerald-800 rounded-xl p-6 text-white shadow-md border-2 border-emerald-800 dark:border-emerald-700">
+            <div class="bg-emerald-700 dark:bg-emerald-800 rounded-xl p-4 sm:p-6 text-white shadow-md border-2 border-emerald-800 dark:border-emerald-700">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
+                    <div class="min-w-0">
                         <h1 class="text-2xl font-bold tracking-tight text-white">Halo, Administrator!</h1>
                         <p class="text-white/95 text-sm mt-1">
-                            Kelola data master, jadwal, koreksi absensi, dan rekap kehadiran sekolah.
+                            Kelola data sekolah, Jadwal, Koreksi Absensi, dan Laporan.
                         </p>
                     </div>
-                    <div class="sm:text-right flex-shrink-0">
-                        <span class="text-xs text-white/90 block uppercase font-medium tracking-wider">Tanggal Hari Ini</span>
-                        <span class="text-sm font-semibold text-white">
+                    <div class="flex flex-col items-start sm:items-end sm:text-right flex-shrink-0">
+                        <span class="text-xs text-white/90 uppercase font-medium tracking-wider">Tanggal Hari Ini</span>
+                        <span class="mt-0.5 text-sm font-semibold text-white whitespace-nowrap">
                             {{ \Illuminate\Support\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}
                         </span>
-                        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/20 text-white border border-white/30">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-800 dark:bg-emerald-900 text-white border border-emerald-500/50 dark:border-emerald-600 whitespace-nowrap">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                 <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
                                 <path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" />
@@ -42,10 +42,10 @@
 
             <!-- Pengingat Pergantian Periode (Jika berbeda dengan saran sistem) -->
             @if ($isBerbedaDenganSaran)
-                <div class="bg-amber-100 dark:bg-amber-500/15 border-2 border-amber-400 dark:border-amber-500/50 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="bg-amber-100 dark:bg-amber-500/15 border-2 border-amber-400 dark:border-amber-500/50 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-200 dark:bg-amber-500/25 text-amber-900 dark:text-amber-300 flex items-center justify-center flex-shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                 <path d="M12 9v4" />
                                 <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.875h16.214a1.914 1.914 0 0 0 1.636 -2.875l-8.106 -13.534a1.914 1.914 0 0 0 -3.274 0z" />
@@ -57,12 +57,12 @@
                                 Pengingat Periode Akademik
                             </h4>
                             <p class="text-xs text-amber-800 dark:text-amber-300 mt-0.5">
-                                Sepertinya sudah masuk semester {{ $saranPeriode['semester'] }} ({{ $saranPeriode['tahun_ajaran'] }}). Ganti periode?
+                                Sudah masuk semester {{ $saranPeriode['semester'] }} ({{ $saranPeriode['tahun_ajaran'] }}).
                             </p>
                         </div>
                     </div>
                     <a href="{{ route('admin.pengaturan-periode.index') }}"
-                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] bg-amber-600 hover:bg-amber-700 active:bg-amber-800 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 text-xs font-semibold rounded-xl shadow-xs focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 transition flex-shrink-0">
+                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] bg-amber-700 hover:bg-amber-800 active:bg-amber-900 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 text-xs font-semibold rounded-xl shadow-xs focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500 transition flex-shrink-0">
                         <span>Ganti periode</span>
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
@@ -79,7 +79,7 @@
                     label="Total Siswa"
                     :value="number_format($total_siswa, 0, ',', '.')"
                     color="blue"
-                    description="Siswa terdaftar aktif"
+                    description="Siswa aktif"
                     :href="route('admin.siswa.index')"
                 >
                     <x-slot:iconSlot>
@@ -92,7 +92,7 @@
                     label="Total Guru"
                     :value="number_format($total_guru, 0, ',', '.')"
                     color="hadir"
-                    description="Guru pendidik aktif"
+                    description="Guru aktif"
                     :href="route('admin.guru.index')"
                 >
                     <x-slot:iconSlot>
@@ -105,7 +105,7 @@
                     label="Total Kelas"
                     :value="number_format($total_kelas, 0, ',', '.')"
                     color="sakit"
-                    description="Rombel aktif"
+                    description="Kelas aktif"
                     :href="route('admin.kelas.index')"
                 >
                     <x-slot:iconSlot>
@@ -118,7 +118,7 @@
                     label="Total Mapel"
                     :value="number_format($total_mapel, 0, ',', '.')"
                     color="indigo"
-                    description="Mata pelajaran aktif"
+                    description="Mapel aktif"
                     :href="route('admin.mapel.index')"
                 >
                     <x-slot:iconSlot>
@@ -130,14 +130,14 @@
             <!-- Ruang pemisah untuk area grafik pada pengembangan berikutnya -->
             <div class="pt-4 sm:pt-6">
                 <!-- Aksi Cepat (Quick Actions) -->
-                <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-xs border-2 border-slate-300 dark:border-slate-600">
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-6 shadow-xs border-2 border-slate-300 dark:border-slate-600">
                     <div class="flex items-center justify-between pb-4 border-b-2 border-slate-200 dark:border-slate-700">
                         <div>
                             <h3 class="text-lg font-bold text-slate-900 dark:text-white">
                                 Aksi Cepat
                             </h3>
                             <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                                Pintasan menu pengelolaan data dan laporan absensi.
+                                Pintasan Laporan, Koreksi Absensi, Siswa, dan Jadwal.
                             </p>
                         </div>
                     </div>
@@ -154,7 +154,7 @@
                                     Rekap Laporan Absensi
                                 </h4>
                                 <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                                    Pantau kehadiran siswa dan ekspor laporan ke format Excel atau PDF resmi.
+                                    Lihat rekap kehadiran dan unduh Laporan Excel atau PDF.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t-2 border-slate-200 dark:border-slate-700 flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-400">
@@ -177,7 +177,7 @@
                                     Koreksi Absensi
                                 </h4>
                                 <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                                    Ubah atau lengkapi data absensi siswa pada tanggal lampau per kelas.
+                                    Ubah atau isi absensi Siswa pada tanggal sebelumnya.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t-2 border-slate-200 dark:border-slate-700 flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-400">
@@ -200,7 +200,7 @@
                                     Kelola Data Siswa
                                 </h4>
                                 <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                                    Tambah data siswa baru, impor berkas Excel, atau perbarui profil siswa.
+                                    Tambah, impor Excel, dan ubah data Siswa.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t-2 border-slate-200 dark:border-slate-700 flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-400">
@@ -223,7 +223,7 @@
                                     Jadwal Pelajaran
                                 </h4>
                                 <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                                    Atur alokasi mata pelajaran, kelas, guru pengajar, dan jam absensi harian.
+                                    Atur Jadwal Mapel, Kelas, dan Guru pengajar.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t-2 border-slate-200 dark:border-slate-700 flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-400">

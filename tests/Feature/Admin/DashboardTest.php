@@ -31,18 +31,29 @@ test('admin can access dashboard and view master data statistics', function () {
     $response->assertViewHas('total_kelas', 1);
     $response->assertViewHas('total_mapel', 1);
 
-    // Memastikan header sapaan ringkas, tanggal, dan periode aktif ditampilkan tanpa pill eyebrow
+    // Memastikan header sapaan ringkas, tanggal ditumpuk rapi, dan periode aktif tampil tanpa pill eyebrow
     $response->assertSee('Halo, Administrator!');
-    $response->assertSee('Kelola data master, jadwal, koreksi absensi, dan rekap kehadiran sekolah.');
+    $response->assertSee('Kelola data sekolah, Jadwal, Koreksi Absensi, dan Laporan.');
+    $response->assertSee('Tanggal Hari Ini');
+    $response->assertSee('whitespace-nowrap');
     $response->assertSee('Periode aktif:');
     $response->assertDontSee('Pusat Kendali Utama');
 
-    // Memastikan kartu statistik & aksi cepat dirender
+    // Memastikan kartu statistik dengan deskripsi singkat & aksi cepat dirender
     $response->assertSee('Total Siswa');
+    $response->assertSee('Siswa aktif');
     $response->assertSee('Total Guru');
+    $response->assertSee('Guru aktif');
     $response->assertSee('Total Kelas');
+    $response->assertSee('Kelas aktif');
     $response->assertSee('Total Mapel');
+    $response->assertSee('Mapel aktif');
     $response->assertSee('Aksi Cepat');
+    $response->assertSee('Pintasan Laporan, Koreksi Absensi, Siswa, dan Jadwal.');
+    $response->assertSee('Lihat rekap kehadiran dan unduh Laporan Excel atau PDF.');
+    $response->assertSee('Ubah atau isi absensi Siswa pada tanggal sebelumnya.');
+    $response->assertSee('Tambah, impor Excel, dan ubah data Siswa.');
+    $response->assertSee('Atur Jadwal Mapel, Kelas, dan Guru pengajar.');
     $response->assertSee(route('admin.laporan.index'));
     $response->assertSee(route('admin.siswa.index'));
 });
