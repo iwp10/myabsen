@@ -20,7 +20,7 @@
                     <div class="min-w-0">
                         <h1 class="text-2xl font-bold tracking-tight text-white">Halo, Administrator!</h1>
                         <p class="text-white/95 text-sm mt-1">
-                            Kelola data sekolah, Jadwal, Koreksi Absensi, dan Laporan.
+                            Kelola data master, Jadwal, Koreksi Absensi, dan Laporan.
                         </p>
                     </div>
                     <div class="flex flex-col items-start sm:items-end sm:text-right flex-shrink-0">

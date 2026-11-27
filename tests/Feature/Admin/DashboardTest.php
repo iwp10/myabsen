@@ -33,7 +33,7 @@ test('admin can access dashboard and view master data statistics', function () {
 
     // Memastikan header sapaan ringkas, tanggal ditumpuk rapi, dan periode aktif tampil tanpa pill eyebrow
     $response->assertSee('Halo, Administrator!');
-    $response->assertSee('Kelola data sekolah, Jadwal, Koreksi Absensi, dan Laporan.');
+    $response->assertSee('Kelola data master, Jadwal, Koreksi Absensi, dan Laporan.');
     $response->assertSee('Tanggal Hari Ini');
     $response->assertSee('whitespace-nowrap');
     $response->assertSee('Periode aktif:');
