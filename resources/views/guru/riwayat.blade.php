@@ -28,9 +28,9 @@
             <div class="bg-white dark:bg-slate-900 shadow-xs rounded-xl p-4 sm:p-5 border-2 border-slate-300 dark:border-slate-600">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <h1 class="text-lg font-bold text-slate-900 dark:text-white">
                             Riwayat Absensi Guru
-                        </h3>
+                        </h1>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                             Periode: <strong class="text-slate-900 dark:text-white font-bold">{{ $selectedPeriode['tahun_ajaran'] }} - Semester {{ $selectedPeriode['semester'] }}</strong>
                             @if($selectedPeriode['tahun_ajaran'] === $activePeriode['tahun_ajaran'] && $selectedPeriode['semester'] === $activePeriode['semester'])
@@ -103,9 +103,9 @@
                            class="group block bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-5 border-2 border-slate-300 dark:border-slate-600 shadow-xs dark:shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/5 hover:border-emerald-500 dark:hover:border-emerald-400 transition flex flex-col justify-between min-h-[120px]">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                                         {{ $jadwal->kelas->nama }}
-                                    </h3>
+                                    </h2>
                                     <x-ui.icon name="chevron-right" size="sm" class="text-slate-600 dark:text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
                                 </div>
                                 <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">

@@ -101,7 +101,7 @@
                             </svg>
                             <span>Panduan Alur Administrasi</span>
                         </div>
-                        <h1 tabindex="-1" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 outline-hidden">
+                        <h1 tabindex="-1" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50 rounded">
                             Pusat Pergantian Periode & Tahun Ajaran
                         </h1>
                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -241,7 +241,7 @@
             <div x-show="activeTab === 'salin'" x-ref="salinPanel" class="space-y-6 scroll-mt-24" x-cloak>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
                     <div class="mb-5">
-                        <h3 tabindex="-1" class="text-lg font-bold text-gray-900 dark:text-gray-100 outline-hidden">Salin Struktur Kelas ke Periode Baru</h3>
+                        <h3 tabindex="-1" class="text-lg font-bold text-gray-900 dark:text-gray-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50 rounded">Salin Struktur Kelas ke Periode Baru</h3>
                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
                             Salin nama, tingkat, dan jurusan kelas ke periode tujuan. Kelas yang sudah ada di periode tujuan akan otomatis dilewati. Jadwal dan siswa tidak ikut disalin.
                         </p>
@@ -356,7 +356,7 @@
                                 <!-- Modal Konfirmasi Salin Kelas -->
                                 <div x-show="confirmModal"
                                      x-cloak
-                                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs">
+                                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm">
                                     <div @click.away="confirmModal = false"
                                          class="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-200 dark:border-gray-700">
                                         <div class="flex items-start gap-4">
@@ -404,7 +404,7 @@
             <div x-show="activeTab === 'pindah'" x-ref="pindahPanel" class="space-y-6 scroll-mt-24" x-cloak>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
                     <div class="mb-5">
-                        <h3 tabindex="-1" class="text-lg font-bold text-gray-900 dark:text-gray-100 outline-hidden">Pindahkan Siswa ke Kelas Baru</h3>
+                        <h3 tabindex="-1" class="text-lg font-bold text-gray-900 dark:text-gray-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50 rounded">Pindahkan Siswa ke Kelas Baru</h3>
                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
                             Pindahkan siswa aktif dari kelas asal ke kelas tujuan (misal kenaikan tingkat atau mutasi rombel). Riwayat absensi sesi lama tetap aman tersimpan di kelas asalnya.
                         </p>
@@ -574,7 +574,7 @@
                                 <!-- Modal Konfirmasi Pindahkan Siswa -->
                                 <div x-show="confirmModal"
                                      x-cloak
-                                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs">
+                                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm">
                                     <div @click.away="confirmModal = false"
                                          class="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-200 dark:border-gray-700">
                                         <div class="flex items-start gap-4">
@@ -626,7 +626,7 @@
             <div x-show="activeTab === 'lulus'" x-ref="lulusPanel" class="space-y-6 scroll-mt-24" x-cloak>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
                     <div class="mb-5">
-                        <h3 tabindex="-1" class="text-lg font-bold text-gray-900 dark:text-gray-100 outline-hidden">Luluskan Siswa Kelas Akhir</h3>
+                        <h3 tabindex="-1" class="text-lg font-bold text-gray-900 dark:text-gray-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50 rounded">Luluskan Siswa Kelas Akhir</h3>
                         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
                             Luluskan siswa yang telah tamat belajar. Siswa akan di-nonaktifkan dengan aman (soft delete); data historis absensi tetap utuh dan siswa dapat dipulihkan sewaktu-waktu melalui menu Data Terhapus.
                         </p>
@@ -747,7 +747,7 @@
                                 <!-- Modal Konfirmasi Luluskan Siswa -->
                                 <div x-show="confirmModal"
                                      x-cloak
-                                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-xs">
+                                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm">
                                     <div @click.away="confirmModal = false"
                                          class="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-200 dark:border-gray-700">
                                         <div class="flex items-start gap-4">

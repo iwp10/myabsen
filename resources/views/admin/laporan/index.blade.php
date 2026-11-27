@@ -27,7 +27,7 @@
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-gray-200 dark:border-gray-700 gap-2">
                         <div>
-                            <h3 class="text-lg font-bold">Filter & Ekspor Laporan</h3>
+                            <h1 class="text-lg font-bold">Filter & Ekspor Laporan</h1>
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                                 Unduh rekapitulasi data absensi siswa dalam format lembar kerja Excel atau dokumen PDF resmi.
                             </p>

@@ -73,9 +73,9 @@
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
                                 {{ $mapel->nama }}
-                            </h3>
+                            </h1>
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-400 dark:border-emerald-500/50">
                                 Kelas {{ $kelas->nama }}
                             </span>

@@ -57,7 +57,7 @@
 
         {{-- Deretan Chip Filter Aktif yang Bisa Dihapus di Mobile --}}
         @if(!empty($activeFilters))
-            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
                 <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400 mr-1">Filter aktif:</span>
                 @foreach($activeFilters as $key => $filter)
                     @php
@@ -65,7 +65,7 @@
                         $label = $filter['label'] ?? ($key . ': ' . ($filter['value'] ?? ''));
                     @endphp
                     <a href="{{ $url }}"
-                       class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-400 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/50 hover:bg-emerald-200 dark:hover:bg-emerald-500/25 transition min-h-[32px]"
+                       class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-400 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/50 hover:bg-emerald-200 dark:hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50 transition min-h-[44px]"
                        title="Hapus filter {{ $label }}">
                         <span>{{ $label }}</span>
                         <x-ui.icon name="x" size="sm" class="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-300" />

@@ -39,6 +39,8 @@
                 </div>
             @endif
 
+            <x-ui.page-header title="Pengaturan Periode Aktif" />
+
             <!-- (a) Kotak Penjelasan Sederhana untuk Orang Awam -->
             <div class="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-2xl p-5 flex items-start gap-4">
                 <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
@@ -50,9 +52,9 @@
                     </svg>
                 </div>
                 <div>
-                    <h3 class="text-sm font-bold text-blue-900 dark:text-blue-200">
+                    <h2 class="text-sm font-bold text-blue-900 dark:text-blue-200">
                         Panduan Pengaturan Periode Akademik
-                    </h3>
+                    </h2>
                     <p class="text-xs text-blue-800/90 dark:text-blue-300 mt-1 leading-relaxed">
                         Periode aktif menentukan jadwal pelajaran yang tampil secara otomatis di dashboard guru dan dashboard siswa saat ini. Data riwayat dan absensi pada periode lama tidak hilang dan tetap tersimpan utuh di basis data sekolah.
                     </p>
@@ -66,9 +68,9 @@
                         <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                             Status Saat Ini
                         </span>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mt-0.5">
+                        <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100 mt-0.5">
                             Periode Akademik Aktif
-                        </h3>
+                        </h2>
                     </div>
                     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -226,9 +228,9 @@
                             </svg>
                         </div>
                         <div class="mt-3 text-center sm:mt-0 sm:text-left">
-                            <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100" id="modal-title">
+                            <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100" id="modal-title">
                                 Konfirmasi Pergantian Periode
-                            </h3>
+                            </h2>
                             <div class="mt-2">
                                 <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
                                     Ganti periode aktif ke <strong class="text-gray-900 dark:text-white">Semester <span x-text="semester"></span> <span x-text="tahunAjaran"></span></strong>?

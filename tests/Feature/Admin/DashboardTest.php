@@ -31,9 +31,11 @@ test('admin can access dashboard and view master data statistics', function () {
     $response->assertViewHas('total_kelas', 1);
     $response->assertViewHas('total_mapel', 1);
 
-    // Memastikan banner sapaan dan identitas sekolah ditampilkan
+    // Memastikan header sapaan ringkas, tanggal, dan periode aktif ditampilkan tanpa pill eyebrow
     $response->assertSee('Halo, Administrator!');
-    $response->assertSee('Selamat datang di Pusat Kendali Utama MyAbsen SMK Mandiri 02 Balaraja');
+    $response->assertSee('Kelola data master, jadwal, koreksi absensi, dan rekap kehadiran sekolah.');
+    $response->assertSee('Periode aktif:');
+    $response->assertDontSee('Pusat Kendali Utama');
 
     // Memastikan kartu statistik & aksi cepat dirender
     $response->assertSee('Total Siswa');

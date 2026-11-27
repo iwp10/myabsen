@@ -47,21 +47,21 @@
                                 {{ $header }}
                             </div>
                         @else
-                            <h2 class="font-semibold text-lg sm:text-xl text-slate-900 dark:text-white leading-tight truncate">
+                            <p class="font-semibold text-lg sm:text-xl text-slate-900 dark:text-white leading-tight truncate">
                                 MyAbsen
-                            </h2>
+                            </p>
                         @endisset
                     </div>
 
                     <!-- Topbar Kanan: Dark Mode & User Dropdown -->
                     <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                         <!-- Dark Mode Toggle -->
-                        <button @click="darkMode = !darkMode" type="button" class="text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50 rounded-lg text-sm p-2 min-h-[44px] min-w-[44px] flex items-center justify-center transition" title="Ganti Tema">
-                            <svg x-show="!darkMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                        <button @click="darkMode = !darkMode" type="button" class="text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50 rounded-lg text-sm p-2 min-h-[44px] min-w-[44px] flex items-center justify-center transition" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">
+                            <svg x-show="!darkMode" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                 <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
                             </svg>
-                            <svg x-show="darkMode" style="display: none;" :style="{ display: darkMode ? 'block' : 'none' }" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                            <svg x-show="darkMode" aria-hidden="true" style="display: none;" :style="{ display: darkMode ? 'block' : 'none' }" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                 <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
                                 <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />

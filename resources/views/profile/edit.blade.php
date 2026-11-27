@@ -25,6 +25,8 @@
                 </x-alert>
             @endif
 
+            <x-ui.page-header title="Profil" />
+
             <div class="p-4 sm:p-6 lg:p-8 bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 rounded-2xl shadow-sm">
                 <div class="max-w-xl">
                     @include('profile.partials.update-password-form')

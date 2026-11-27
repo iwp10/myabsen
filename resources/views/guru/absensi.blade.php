@@ -21,9 +21,9 @@
                 <div class="flex items-center gap-3">
                     <x-ui.back-button :href="\App\Support\Ui::urlKembaliAbsensi(Auth::user()->role, $jadwal, $tanggal, $dari)" />
                     <div>
-                        <h3 class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-white leading-tight">
+                        <h1 class="font-extrabold text-lg sm:text-2xl text-slate-900 dark:text-white leading-tight">
                             {{ $jadwal->mapel->nama }}
-                        </h3>
+                        </h1>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
                             Kelas {{ $jadwal->kelas->nama }} • {{ substr($jadwal->jam_mulai, 0, 5) }} - {{ substr($jadwal->jam_selesai, 0, 5) }} WIB
                         </p>
@@ -122,7 +122,7 @@
                 <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xs border-2 border-slate-300 dark:border-slate-600 overflow-hidden">
                     <div class="p-4 border-b-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div>
-                            <h4 class="font-bold text-base text-slate-900 dark:text-white">Daftar Siswa Kelas</h4>
+                            <h2 class="font-bold text-base text-slate-900 dark:text-white">Daftar Siswa Kelas</h2>
                             <p class="text-xs text-slate-600 dark:text-slate-300">Total {{ $jadwal->kelas->siswa->count() }} siswa terdaftar</p>
                         </div>
 

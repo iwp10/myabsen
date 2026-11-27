@@ -7,7 +7,7 @@
      x-transition:leave-start="opacity-100"
      x-transition:leave-end="opacity-0"
      @click="sidebarOpen = false"
-     class="fixed inset-0 z-40 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-xs lg:hidden"
+     class="fixed inset-0 z-40 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm lg:hidden"
      style="display: none;">
 </div>
 
@@ -21,7 +21,7 @@
         <!-- Logo & Nama Sekolah -->
         <div class="flex items-center justify-between">
             <a href="{{ route(Auth::user()->role . '.dashboard') }}" class="flex items-center gap-3">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo SMK Mandiri 02 Balaraja" class="w-12 h-12 object-contain flex-shrink-0">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo SMK Mandiri 02 Balaraja" width="48" height="48" class="w-12 h-12 object-contain flex-shrink-0">
                 <div class="min-w-0">
                     <span class="block text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">MyAbsen</span>
                     <span class="block text-xs font-semibold text-slate-600 dark:text-slate-400 truncate">SMK Mandiri 02 Balaraja</span>

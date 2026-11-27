@@ -532,16 +532,16 @@ test('halaman form jadwal memuat class dark: pada input dan select', function ()
     // Halaman create jadwal
     $resCreate = $this->actingAs($admin)->get(route('admin.jadwal.create'));
     $resCreate->assertStatus(200);
-    $resCreate->assertSee('dark:bg-gray-800');
+    $resCreate->assertSee('dark:bg-slate-950');
     $resCreate->assertSee('dark:[color-scheme:dark]');
-    $resCreate->assertSee('dark:text-gray-300');
+    $resCreate->assertSee('dark:text-slate-100');
 
     // Halaman edit jadwal
     $resEdit = $this->actingAs($admin)->get(route('admin.jadwal.edit', $jadwal));
     $resEdit->assertStatus(200);
-    $resEdit->assertSee('dark:bg-gray-800');
+    $resEdit->assertSee('dark:bg-slate-950');
     $resEdit->assertSee('dark:[color-scheme:dark]');
-    $resEdit->assertSee('dark:text-gray-300');
+    $resEdit->assertSee('dark:text-slate-100');
 });
 
 test('AB-11: halaman Pengaturan Periode memuat modal dengan x-cloak dan tombol pembuka modal bertipe button', function () {

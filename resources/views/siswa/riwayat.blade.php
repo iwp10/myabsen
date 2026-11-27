@@ -49,9 +49,9 @@
             <div class="bg-white dark:bg-slate-900 overflow-hidden shadow-xs rounded-xl p-4 sm:p-5 border-2 border-slate-300 dark:border-slate-600">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <h1 class="text-lg font-bold text-slate-900 dark:text-white">
                             Riwayat Kehadiran Siswa
-                        </h3>
+                        </h1>
                         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                             <span>Periode Dilihat:</span>
                             <strong class="font-bold text-slate-900 dark:text-white">
@@ -123,9 +123,9 @@
             {{-- KONTEN TAB 1: PER MATA PELAJARAN --}}
             <div x-show="tab === 'per_mapel'" class="space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                    <h4 class="text-base font-bold text-slate-900 dark:text-white">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">
                         Persentase Kehadiran per Mata Pelajaran
-                    </h4>
+                    </h2>
                     <span class="text-xs text-slate-600 dark:text-slate-300">
                         Klik kartu untuk melihat rincian presensi pertemuan.
                     </span>
@@ -147,9 +147,9 @@
                                class="group block bg-white dark:bg-slate-800 shadow-xs dark:shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/5 hover:shadow-md transition rounded-xl overflow-hidden border-2 border-slate-300 dark:border-slate-600 hover:border-emerald-500 dark:hover:border-emerald-400 p-4 sm:p-5">
                                 <div class="flex items-start justify-between gap-2 mb-2">
                                     <div class="min-w-0 flex-1">
-                                        <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors leading-snug truncate">
+                                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors leading-snug truncate">
                                             {{ $rekap->mapel }}
-                                        </h4>
+                                        </h3>
                                         <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 flex items-center gap-1 truncate" title="{{ $rekap->guru ?? '-' }}">
                                             <x-ui.icon name="user" size="sm" class="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />
                                             <span class="truncate font-semibold text-slate-800 dark:text-slate-200">{{ $rekap->guru ?? '-' }}</span>

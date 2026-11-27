@@ -23,9 +23,9 @@
                         <div class="flex items-center gap-2 mb-1">
                             <x-ui.back-button :href="route('siswa.riwayat', ['periode' => $filterPeriodeValue, 'tab' => 'per_mapel'])" label="Kembali ke Riwayat Kehadiran Siswa" />
                         </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
                             {{ $mapel->nama }}
-                        </h3>
+                        </h1>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
                             <span>Guru: <strong class="text-slate-900 dark:text-white">{{ $guru }}</strong></span>
                             <span>•</span>
@@ -111,9 +111,9 @@
             <!-- Matriks Absensi Pertemuan Siswa -->
             <div class="bg-white dark:bg-slate-900 shadow-xs rounded-xl overflow-hidden border-2 border-slate-300 dark:border-slate-600">
                 <div class="p-4 sm:p-5 border-b-2 border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800">
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                         Matriks Presensi Pertemuan
-                    </h3>
+                    </h2>
                     <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                         Rincian status kehadiran per pertemuan (P1 hingga P{{ $pertemuanList->count() }}).
                     </p>
@@ -124,9 +124,9 @@
                     <div class="bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-xl p-4 shadow-xs dark:shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/5 space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0 flex-1">
-                                <h4 class="font-bold text-base text-slate-900 dark:text-white leading-snug break-words">
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white leading-snug break-words">
                                     {{ $mapel->nama }}
-                                </h4>
+                                </h3>
                                 <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                                     Guru: <strong class="text-slate-900 dark:text-slate-100">{{ $guru }}</strong>
                                 </p>
@@ -260,10 +260,10 @@
             @endphp
             @if($pertemuanDenganKeterangan->isNotEmpty())
                 <div class="bg-white dark:bg-slate-900 shadow-xs rounded-xl p-4 sm:p-5 border-2 border-slate-300 dark:border-slate-600">
-                    <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-2.5 flex items-center gap-2">
                         <x-ui.icon name="info" size="sm" class="text-emerald-700 dark:text-emerald-400" />
                         <span>Catatan & Keterangan Pertemuan</span>
-                    </h4>
+                    </h2>
                     <div class="divide-y-2 divide-slate-200 dark:divide-slate-700 text-xs">
                         @foreach($pertemuanDenganKeterangan as $det)
                             @php

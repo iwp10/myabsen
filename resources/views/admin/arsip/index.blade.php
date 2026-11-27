@@ -94,9 +94,9 @@
 
                     <!-- Pencarian -->
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
-                        <h3 class="text-lg font-bold">
+                        <h1 class="text-lg font-bold">
                             Data Terhapus: {{ $tabs[$jenis] ?? ucfirst($jenis) }}
-                        </h3>
+                        </h1>
                         <form action="{{ route('admin.arsip.index') }}" method="GET" class="flex gap-2 w-full sm:w-auto">
                             <input type="hidden" name="jenis" value="{{ $jenis }}">
                             @php
