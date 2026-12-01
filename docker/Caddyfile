@@ -1,0 +1,9 @@
+# Caddy: HTTPS otomatis (Let's Encrypt) untuk domain di variabel APP_DOMAIN.
+{$APP_DOMAIN} {
+	encode gzip
+	reverse_proxy app:10000
+}
+
+www.{$APP_DOMAIN} {
+	redir https://{$APP_DOMAIN}{uri} permanent
+}
