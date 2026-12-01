@@ -292,6 +292,8 @@ php artisan migrate --force
 php artisan db:seed --class=AdminSeeder --force
 ```
 
+> 🚀 **Deploy ke Render:** langkah di atas sudah dijalankan otomatis oleh `docker/entrypoint.sh`. Lihat [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 > ⚠️ **PERINGATAN KERAS:** **Jangan pernah menjalankan `migrate:fresh` di server produksi!** `migrate:fresh` menghapus permanen seluruh tabel dan histori absensi.  
 > 💡 **Proteksi Otomatis:** `DemoSeeder` secara otomatis menolak dieksekusi jika dijalankan pada environment `production` (`APP_ENV=production`).
 
@@ -396,6 +398,7 @@ Sebelum mulai mengembangkan kode, seluruh anggota tim dan AI Assistant wajib mer
 - [`docs/PANDUAN_ADMIN.md`](docs/PANDUAN_ADMIN.md) — Panduan pengguna lengkap untuk Administrator.
 - [`docs/PANDUAN_GURU.md`](docs/PANDUAN_GURU.md) — Panduan pengguna ringkas untuk Dewan Guru.
 - [`docs/PANDUAN_SISWA.md`](docs/PANDUAN_SISWA.md) — Panduan pengguna untuk Siswa.
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) — Panduan deploy ke Render (Docker) dan checklist `.env` produksi.
 
 ---
 
