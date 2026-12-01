@@ -35,6 +35,7 @@ Salin hasilnya (diawali `base64:`). Jangan commit nilai ini.
 1. Pastikan branch yang berisi `render.yaml` sudah ada di GitHub.
 2. Di dashboard Render pilih **New → Blueprint**, hubungkan repo, lalu pilih branch.
 3. Render meminta nilai untuk variabel bertanda `sync: false`. Isi sesuai checklist di bawah.
+4. **Khusus Aiven**: di halaman Overview Aiven, unduh **CA certificate**. Di Render buka layanan → **Environment → Secret Files → Add Secret File**, beri nama `ca.pem`, tempel isi sertifikat, lalu simpan. File ini tersedia di `/etc/secrets/ca.pem`.
 
 **Cara B: Manual**
 1. **New → Web Service**, hubungkan repo, pilih **Language: Docker**.
@@ -61,7 +62,7 @@ Masuk memakai `ADMIN_USERNAME` dan `ADMIN_PASSWORD` yang diisi di environment. B
 | `LOG_LEVEL` | `warning` | |
 | `DB_CONNECTION` | `mysql` | |
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | dari penyedia database | Rahasia. |
-| `MYSQL_ATTR_SSL_CA` | `/etc/ssl/certs/ca-certificates.crt` | Untuk database eksternal ber-SSL. Kosongkan bila memakai MySQL privat tanpa SSL. |
+| `MYSQL_ATTR_SSL_CA` | `/etc/secrets/ca.pem` | Aiven: unggah CA certificate sebagai Secret File `ca.pem` (lihat langkah 3). Untuk penyedia bersertifikat publik (misalnya TiDB) pakai `/etc/ssl/certs/ca-certificates.crt`. Kosongkan bila MySQL privat tanpa SSL. |
 | `SESSION_DRIVER` | `database` | |
 | `SESSION_SECURE_COOKIE` | `true` | Wajib di HTTPS. |
 | `CACHE_STORE` | `database` | |
@@ -85,7 +86,8 @@ Masuk memakai `ADMIN_USERNAME` dan `ADMIN_PASSWORD` yang diisi di environment. B
 | Gejala | Penyebab umum | Solusi |
 |---|---|---|
 | Deploy gagal dengan `SQLSTATE[HY000] [2002]` | Host/port database salah, atau IP Render diblokir | Periksa `DB_*`, izinkan akses dari semua IP (`0.0.0.0/0`) di pengaturan database. |
-| `SSL connection is required` | `MYSQL_ATTR_SSL_CA` kosong | Isi `/etc/ssl/certs/ca-certificates.crt`. |
+| `SSL connection is required` | `MYSQL_ATTR_SSL_CA` kosong | Isi path sertifikat CA (lihat checklist). |
+| `certificate verify failed` / `SSL operation failed` | CA Aiven belum diunggah atau salah | Unggah ulang CA certificate Aiven sebagai Secret File `ca.pem`. |
 | Halaman tanpa CSS atau form error 419 | `APP_URL` masih `http` atau belum diisi | Isi `APP_URL` dengan alamat `https`, lalu deploy ulang. |
 | `No application encryption key has been specified` | `APP_KEY` kosong | Isi `APP_KEY`, lalu deploy ulang. |
 | Perubahan environment tidak berpengaruh | Config masih ter-cache | Lakukan Manual Deploy ulang (cache dibuat ulang saat start). |
