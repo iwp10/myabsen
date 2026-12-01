@@ -31,9 +31,10 @@ services:
       - --innodb-buffer-pool-size=128M
       - --max-connections=50
       - --skip-name-resolve
-    # Hanya bisa diakses dari dalam VPS lewat SSH tunnel (host 127.0.0.2, port 3307), tertutup dari internet
+    # Terbuka di IP publik port 3307 untuk TablePlus. Akses luar hanya memakai user read-only
+    # (DB_READONLY_USERNAME) yang wajib SSL; lihat docs/DEPLOY.md.
     ports:
-      - "127.0.0.2:3307:3306"
+      - "3307:3306"
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
