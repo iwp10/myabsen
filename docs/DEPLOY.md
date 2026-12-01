@@ -97,9 +97,9 @@ Salin cadangan secara berkala ke luar VPS (misalnya diunduh lewat `scp`).
 | Masuk MySQL | `docker compose exec db sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"'` |
 
 ### Membuka database dari laptop (TablePlus/HeidiSQL)
-MySQL hanya terbuka di `127.0.0.1:3306` di dalam VPS (tertutup dari internet). Hubungkan lewat **SSH tunnel**:
+MySQL hanya terbuka di `127.0.0.1:3307` di dalam VPS (port 3307 agar tidak tertukar dengan MySQL lokal 3306) (tertutup dari internet). Hubungkan lewat **SSH tunnel**:
 - **SSH**: host = IP VPS, port `22`, user SSH, private key yang dipakai untuk `ssh`.
-- **Database**: host `127.0.0.1`, port `3306`, user = `DB_USERNAME`, password = `DB_PASSWORD`, database = `DB_DATABASE` (lihat `.env` di server).
+- **Database**: host `127.0.0.1`, port `3307`, user = `DB_USERNAME`, password = `DB_PASSWORD`, database = `DB_DATABASE` (lihat `.env` di server).
 
 Hindari mengubah data langsung di database; gunakan menu admin aplikasi agar aturan bisnis tetap berlaku.
 
