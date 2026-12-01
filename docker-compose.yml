@@ -31,7 +31,7 @@ services:
       - --innodb-buffer-pool-size=128M
       - --max-connections=50
       - --skip-name-resolve
-    # Hanya bisa diakses dari dalam VPS lewat SSH tunnel (host myabsen-db = 127.0.0.2, port 3307), tertutup dari internet
+    # Hanya bisa diakses dari dalam VPS lewat SSH tunnel (host 127.0.0.2, port 3307), tertutup dari internet
     ports:
       - "127.0.0.2:3307:3306"
     volumes:

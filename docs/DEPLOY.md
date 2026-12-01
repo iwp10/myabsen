@@ -97,9 +97,9 @@ Salin cadangan secara berkala ke luar VPS (misalnya diunduh lewat `scp`).
 | Masuk MySQL | `docker compose exec db sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"'` |
 
 ### Membuka database dari laptop (TablePlus/HeidiSQL)
-MySQL hanya terbuka di `127.0.0.2:3307` di dalam VPS, tertutup dari internet. Host dan port sengaja dibedakan dari MySQL lokal (`127.0.0.1:3306`) agar koneksi produksi tidak tertukar. Di VPS tambahkan alias host sekali saja: `echo "127.0.0.2 myabsen-db" | sudo tee -a /etc/hosts`. Hubungkan lewat **SSH tunnel**:
+MySQL hanya terbuka di `127.0.0.2:3307` di dalam VPS, tertutup dari internet. Host dan port sengaja dibedakan dari MySQL lokal (`127.0.0.1:3306`) agar koneksi produksi tidak tertukar. Hubungkan lewat **SSH tunnel**:
 - **SSH**: host = IP VPS, port `22`, user SSH, private key yang dipakai untuk `ssh`.
-- **Database**: host `myabsen-db` (atau `127.0.0.2`), port `3307`, user = `DB_USERNAME`, password = `DB_PASSWORD`, database = `DB_DATABASE` (lihat `.env` di server).
+- **Database**: host `127.0.0.2`, port `3307`, user = `DB_USERNAME`, password = `DB_PASSWORD`, database = `DB_DATABASE` (lihat `.env` di server).
 
 Hindari mengubah data langsung di database; gunakan menu admin aplikasi agar aturan bisnis tetap berlaku.
 
