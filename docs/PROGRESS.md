@@ -89,8 +89,8 @@ MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan S
 - [x] Notifikasi ganti password ramah pengguna (banner hijau sukses dengan auto-dismiss, banner merah gagal dengan highlight kolom, pengalihan pengguna must_change_password ke dashboard role-nya) (AB-10)
 - [x] Penguatan keamanan sesi dan logout: header anti-cache no-store pada seluruh halaman terautentikasi (mencegah akses via tombol Back setelah logout), logout idempotent tanpa 419/500 bagi guest, penanganan global TokenMismatchException (419) dengan pesan ramah, dan view error 419 terpadu
 - [x] Halaman galat sistem mandiri berbahasa Indonesia (403, 404, 419, 500, 503 dengan fallback style)
-- [ ] Checklist `.env` produksi
-- [ ] `docs/DEPLOY.md`
+- [x] Checklist `.env` produksi (lihat `docs/DEPLOY.md`)
+- [x] `docs/DEPLOY.md` (deploy ke Render via Docker: `Dockerfile`, `docker/entrypoint.sh`, `render.yaml`)
 - [ ] Penyiapan hosting / VPS server produksi
 - [ ] Konfigurasi cadangan basis data terjadwal (cron job `mysqldump`)
 - [ ] Uji coba lingkungan produksi dengan `APP_DEBUG=false` dan `php artisan optimize`
