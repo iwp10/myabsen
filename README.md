@@ -292,7 +292,7 @@ php artisan migrate --force
 php artisan db:seed --class=AdminSeeder --force
 ```
 
-> 🚀 **Deploy ke Render:** langkah di atas sudah dijalankan otomatis oleh `docker/entrypoint.sh`. Lihat [`docs/DEPLOY.md`](docs/DEPLOY.md).
+> 🚀 **Deploy (VPS Docker Compose atau Render):** langkah di atas sudah dijalankan otomatis oleh `docker/entrypoint.sh`. Lihat [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 > ⚠️ **PERINGATAN KERAS:** **Jangan pernah menjalankan `migrate:fresh` di server produksi!** `migrate:fresh` menghapus permanen seluruh tabel dan histori absensi.  
 > 💡 **Proteksi Otomatis:** `DemoSeeder` secara otomatis menolak dieksekusi jika dijalankan pada environment `production` (`APP_ENV=production`).
@@ -370,7 +370,7 @@ Dokumentasi batasan teknis dan operasional untuk dipahami oleh pengelola sistem 
 6. **Hapus Permanen dan Antrean Latar Belakang:** Pada fase rilis ini, opsi hapus permanen dari menu Data Terhapus dan antrean ekspor latar belakang (`ShouldQueue`) sengaja tidak dibuat untuk menjaga kesederhanaan arsitektur dan mencegah kehilangan data histori absensi yang tidak disengaja.
 7. **Penggunaan di Ponsel:** Antarmuka Guru dan Siswa dioptimalkan sepenuhnya untuk ponsel (320px–412px). Halaman Admin untuk Master Data (Siswa, Guru, Kelas, Mapel, Jurusan, Jadwal) telah mengadopsi tabel transformatif bertumpuk di HP; namun halaman operasional admin lainnya (Laporan, Koreksi Absensi, Data Terhapus, Pengaturan Periode, Pergantian Periode) dioptimalkan untuk layar laptop/desktop, meski tetap dapat dibuka dan difungsikan di HP.
 8. **Cadangan Basis Data Terjadwal:** Sistem tidak menyediakan pencadangan basis data otomatis dari dalam aplikasi web. Administrator server wajib mengatur pencadangan (*database backup*) berkala terjadwal (misalnya melalui cron job `mysqldump`).
-9. **Panduan Deploy Produksi:** Dokumen petunjuk penerapan ke server hosting/VPS (`docs/DEPLOY.md`) sedang disiapkan menyusul.
+9. **Panduan Deploy Produksi:** Petunjuk penerapan ke VPS dengan Docker Compose (utama) dan Render (alternatif) tersedia di `docs/DEPLOY.md`.
 
 ---
 
@@ -398,7 +398,7 @@ Sebelum mulai mengembangkan kode, seluruh anggota tim dan AI Assistant wajib mer
 - [`docs/PANDUAN_ADMIN.md`](docs/PANDUAN_ADMIN.md) — Panduan pengguna lengkap untuk Administrator.
 - [`docs/PANDUAN_GURU.md`](docs/PANDUAN_GURU.md) — Panduan pengguna ringkas untuk Dewan Guru.
 - [`docs/PANDUAN_SISWA.md`](docs/PANDUAN_SISWA.md) — Panduan pengguna untuk Siswa.
-- [`docs/DEPLOY.md`](docs/DEPLOY.md) — Panduan deploy ke Render (Docker) dan checklist `.env` produksi.
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) — Panduan deploy ke VPS (Docker Compose + HTTPS otomatis) dan Render, serta checklist `.env` produksi.
 
 ---
 

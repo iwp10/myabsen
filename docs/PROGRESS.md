@@ -90,9 +90,9 @@ MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan S
 - [x] Penguatan keamanan sesi dan logout: header anti-cache no-store pada seluruh halaman terautentikasi (mencegah akses via tombol Back setelah logout), logout idempotent tanpa 419/500 bagi guest, penanganan global TokenMismatchException (419) dengan pesan ramah, dan view error 419 terpadu
 - [x] Halaman galat sistem mandiri berbahasa Indonesia (403, 404, 419, 500, 503 dengan fallback style)
 - [x] Checklist `.env` produksi (lihat `docs/DEPLOY.md`)
-- [x] `docs/DEPLOY.md` (deploy ke Render via Docker: `Dockerfile`, `docker/entrypoint.sh`, `render.yaml`)
-- [ ] Penyiapan hosting / VPS server produksi
-- [ ] Konfigurasi cadangan basis data terjadwal (cron job `mysqldump`)
+- [x] `docs/DEPLOY.md` (VPS via Docker Compose: app + MySQL + Caddy HTTPS; alternatif Render)
+- [x] Penyiapan hosting / VPS server produksi (VPS Ubuntu 24.04, swap, Docker, firewall)
+- [x] Konfigurasi cadangan basis data terjadwal (cron job `mysqldump` via `docker/backup-db.sh`)
 - [ ] Uji coba lingkungan produksi dengan `APP_DEBUG=false` dan `php artisan optimize`
 - [ ] Pelaksanaan deploy ke server produksi
 - [ ] Penginputan data asli sekolah (Jurusan, Kelas, Mapel, Guru, Siswa, Jadwal Pelajaran)
