@@ -97,9 +97,28 @@ Salin cadangan secara berkala ke luar VPS (misalnya diunduh lewat `scp`).
 | Masuk MySQL | `docker compose exec db sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"'` |
 
 ### Membuka database dari laptop (TablePlus/HeidiSQL)
-MySQL hanya terbuka di `127.0.0.2:3307` di dalam VPS, tertutup dari internet. Host dan port sengaja dibedakan dari MySQL lokal (`127.0.0.1:3306`) agar koneksi produksi tidak tertukar. Di VPS tambahkan alias host sekali saja: `echo "127.0.0.2 myabsen-db" | sudo tee -a /etc/hosts`. Hubungkan lewat **SSH tunnel**:
-- **SSH**: host = IP VPS, port `22`, user SSH, private key yang dipakai untuk `ssh`.
-- **Database**: host `myabsen-db` (atau `127.0.0.2`), port `3307`, user = `DB_USERNAME`, password = `DB_PASSWORD`, database = `DB_DATABASE` (lihat `.env` di server).
+MySQL terbuka di **IP publik VPS port `3307`** (port berbeda dari MySQL lokal `3306`). Untuk akses dari luar, gunakan **user read-only** yang hanya boleh `SELECT` dan wajib SSL, bukan user aplikasi.
+
+Membuat user read-only (sekali saja, di server):
+```bash
+cd /opt/myabsen
+echo "DB_READONLY_USERNAME=pembaca" >> .env
+echo "DB_READONLY_PASSWORD=$(openssl rand -hex 20)" >> .env
+docker compose exec -T db sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD"' <<SQL
+CREATE USER IF NOT EXISTS '$(grep ^DB_READONLY_USERNAME= .env | cut -d= -f2)'@'%' IDENTIFIED BY '$(grep ^DB_READONLY_PASSWORD= .env | cut -d= -f2)' REQUIRE SSL;
+GRANT SELECT ON \`$(grep ^DB_DATABASE= .env | cut -d= -f2)\`.* TO '$(grep ^DB_READONLY_USERNAME= .env | cut -d= -f2)'@'%';
+SQL
+sudo ufw allow 3307/tcp
+```
+
+Pengaturan TablePlus:
+- **Host**: IP publik VPS, **Port**: `3307`
+- **User**: `DB_READONLY_USERNAME`, **Password**: `DB_READONLY_PASSWORD`, **Database**: `DB_DATABASE` (lihat `.env` di server)
+- **SSL mode**: `REQUIRED`
+
+Mencabut akses (mis. password bocor): `docker compose exec db sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" -e "DROP USER pembaca@\"%\""'`, lalu buat ulang dengan password baru.
+
+Alternatif lebih aman tanpa membuka port: hapus `ports` pada layanan `db` lalu gunakan SSH tunnel di TablePlus (bagian **Over SSH**).
 
 Hindari mengubah data langsung di database; gunakan menu admin aplikasi agar aturan bisnis tetap berlaku.
 
