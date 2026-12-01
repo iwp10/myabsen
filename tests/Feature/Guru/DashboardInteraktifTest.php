@@ -85,8 +85,8 @@ test('dashboard guru: kartu Total Kelas dan Total Mapel memuat pemicu modal dan 
     $response->assertSee('tabindex="0"', false);
 
     // Kartu menampilkan angka yang sesuai (2 kelas, 2 mapel)
-    $response->assertSee('Daftar Kelas yang Diajar');
-    $response->assertSee('Daftar Mata Pelajaran yang Diampu');
+    $response->assertSee('Daftar Kelas');
+    $response->assertSee('Daftar Mapel');
 
     // Modal kelas: memuat kelas guru login, bukan kelas guru lain
     $response->assertSee('X RPL 1');

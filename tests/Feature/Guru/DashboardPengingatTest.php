@@ -41,7 +41,8 @@ test('AB-03: jadwal 7 hari terakhir yang belum diabsen dihitung pada pengingat d
     $response = $this->actingAs($this->userGuru)->get(route('guru.dashboard'));
 
     $response->assertStatus(200);
-    $response->assertSee('1 jadwal belum diabsen dalam 7 hari terakhir');
+    $response->assertSee('1 Jadwal belum diabsen');
+    $response->assertSee('Jadwal 7 hari terakhir yang sudah masuk jam mengajar.');
     $response->assertSee('Pemrograman Web');
     $response->assertSee('X RPL 1');
     $response->assertSee(route('guru.absensi.show', ['jadwal' => $jadwalSenin->id, 'tanggal' => '2026-09-21']));
@@ -74,8 +75,9 @@ test('AB-03: jadwal yang sudah diabsen tidak dihitung pada pengingat dashboard g
     $response = $this->actingAs($this->userGuru)->get(route('guru.dashboard'));
 
     $response->assertStatus(200);
-    $response->assertSee('Semua jadwal sudah diabsen.');
-    $response->assertDontSee('belum diabsen dalam 7 hari terakhir');
+    $response->assertSee('Semua Jadwal sudah diabsen.');
+    $response->assertSee('Tidak ada Absensi tertunda dalam 7 hari terakhir.');
+    $response->assertDontSee('Jadwal belum diabsen');
 
     Carbon::setTestNow();
 });
@@ -98,14 +100,14 @@ test('AB-03: jadwal hari ini sebelum jam mulai tidak dihitung dan setelah jam mu
 
     $responsePagi = $this->actingAs($this->userGuru)->get(route('guru.dashboard'));
     $responsePagi->assertStatus(200);
-    $responsePagi->assertSee('Semua jadwal sudah diabsen.');
+    $responsePagi->assertSee('Semua Jadwal sudah diabsen.');
 
     // Kasus 2: Pukul 10:30 (setelah jam 10:00) -> dihitung belum diabsen
     Carbon::setTestNow('2026-09-22 10:30:00');
 
     $responseSiang = $this->actingAs($this->userGuru)->get(route('guru.dashboard'));
     $responseSiang->assertStatus(200);
-    $responseSiang->assertSee('1 jadwal belum diabsen dalam 7 hari terakhir');
+    $responseSiang->assertSee('1 Jadwal belum diabsen');
     $responseSiang->assertSee(route('guru.absensi.show', ['jadwal' => $jadwalSelasa->id, 'tanggal' => '2026-09-22']));
 
     Carbon::setTestNow();
@@ -129,7 +131,7 @@ test('AB-03: jadwal guru lain yang belum diabsen tidak dihitung', function () {
     $response = $this->actingAs($this->userGuru)->get(route('guru.dashboard'));
 
     $response->assertStatus(200);
-    $response->assertSee('Semua jadwal sudah diabsen.');
+    $response->assertSee('Semua Jadwal sudah diabsen.');
 
     Carbon::setTestNow();
 });

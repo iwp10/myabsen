@@ -107,7 +107,15 @@ test('dashboard menampilkan banner sapaan dan statistik mengajar guru', function
 
     $response->assertStatus(200);
     $response->assertSee('Halo, '.$this->guruUser->name.'!');
-    $response->assertSee('Selamat datang di Dashboard Guru MyAbsen');
+    $response->assertSee('NIP:');
+    $response->assertSee('Tanggal Hari Ini');
+    $response->assertSee('whitespace-nowrap');
+    $response->assertSee('Periode aktif:');
+    $response->assertDontSee('Selamat datang di Dashboard Guru MyAbsen');
+    $response->assertDontSee('Portal Guru');
+    $response->assertSee('Kelas diajar');
+    $response->assertSee('Mapel aktif');
+    $response->assertSee('Jadwal mingguan');
     $response->assertViewHas('total_kelas', 2);
     $response->assertViewHas('total_mapel', 2);
     $response->assertViewHas('total_jadwal', 2);
@@ -119,8 +127,9 @@ test('dashboard menampilkan tombol pintar lihat riwayat ketika jadwal hari ini k
     $response = $this->actingAs($this->guruUser)->get(route('guru.dashboard'));
 
     $response->assertStatus(200);
-    $response->assertSee('Tidak ada jadwal mengajar hari ini');
-    $response->assertSee('Lihat Riwayat Absensi');
+    $response->assertSee('Tidak ada Jadwal hari ini.');
+    $response->assertSee('Periksa Jadwal lain atau buka riwayat Absensi.');
+    $response->assertSee('Riwayat Absensi');
     $response->assertSee(route('guru.riwayat'));
 });
 
