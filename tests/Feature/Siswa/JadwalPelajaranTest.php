@@ -1,9 +1,12 @@
 <?php
 
+use App\Enums\StatusKehadiran;
+use App\Models\DetailAbsensi;
 use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\Kelas;
 use App\Models\Mapel;
+use App\Models\SesiAbsensi;
 use App\Models\Siswa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -182,4 +185,44 @@ test('performa: jumlah query jadwal siswa tidak bertambah proporsional terhadap 
     $queries = DB::getQueryLog();
     // Eager loading mapel, guru.user, kelas.jurusan harus tetap dalam jumlah query tetap
     expect(count($queries))->toBeLessThan(15);
+});
+
+test('jadwal pelajaran siswa memakai header emerald yang konsisten dan kartu mengarah ke riwayat mapel', function () {
+    $response = $this->actingAs($this->userSiswa)->get(route('siswa.jadwal'));
+
+    $response->assertStatus(200);
+    $response->assertDontSee('bg-blue-600');
+    $response->assertDontSee('Portal Siswa');
+    $response->assertSee('Periode Aktif');
+    $response->assertSee('Cek riwayat absensi');
+
+    // Kartu mapel pada jadwal mengarah ke Semua Riwayat terfilter mapel_id terkait
+    $urlMapel1 = route('siswa.riwayat', ['tab' => 'semua', 'mapel_id' => $this->mapel1->id]);
+    $urlMapel2 = route('siswa.riwayat', ['tab' => 'semua', 'mapel_id' => $this->mapel2->id]);
+    $urlMapelLain = route('siswa.riwayat', ['tab' => 'semua', 'mapel_id' => $this->mapelLain->id]);
+
+    $response->assertSee($urlMapel1);
+    $response->assertSee($urlMapel2);
+    $response->assertDontSee($urlMapelLain);
+
+    // Mengunjungi tautan saat mapel belum memiliki catatan absensi tetap 200 dengan state kosong (tidak 404)
+    $resBelumDiabsen = $this->actingAs($this->userSiswa)->get($urlMapel2);
+    $resBelumDiabsen->assertStatus(200);
+    $resBelumDiabsen->assertSee('Tidak ada riwayat kehadiran');
+
+    // Jika sudah ada catatan absensi pada mapel tersebut, catatan absensi ditampilkan
+    $sesi = SesiAbsensi::factory()->create([
+        'jadwal_id' => $this->j3->id,
+        'tanggal' => '2026-09-22',
+    ]);
+    DetailAbsensi::factory()->create([
+        'sesi_absensi_id' => $sesi->id,
+        'siswa_id' => $this->siswa->id,
+        'status' => StatusKehadiran::HADIR,
+    ]);
+
+    $resSudahDiabsen = $this->actingAs($this->userSiswa)->get($urlMapel1);
+    $resSudahDiabsen->assertStatus(200);
+    $resSudahDiabsen->assertSee('22/09/2026');
+    $resSudahDiabsen->assertSee('Matematika');
 });

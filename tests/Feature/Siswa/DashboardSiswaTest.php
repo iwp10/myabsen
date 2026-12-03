@@ -130,11 +130,28 @@ test('siswa dapat melihat rincian breakdown kehadiran dan persentase di dashboar
     // 4 Sesi: 1 Hadir, 1 Izin, 1 Sakit, 1 Alpa -> ((1 + 1 + 1) / 4) * 100 = 75%
     $response = $this->actingAs($this->user)->get(route('siswa.dashboard'));
     $response->assertStatus(200);
+    $response->assertSee('Halo, '.$this->user->name.'!');
+    $response->assertSee('Tanggal Hari Ini');
+    $response->assertSee('whitespace-nowrap');
+    $response->assertDontSee('bg-blue-600');
+    $response->assertDontSee('sm:grid-cols-4');
+    $response->assertDontSee('Mengikuti KBM');
+    $response->assertDontSee('Lihat Riwayat Lengkap');
+    $response->assertSee('role="progressbar"', false);
+    $response->assertSee('aria-valuenow="75"', false);
+    $response->assertSee('aria-valuemin="0"', false);
+    $response->assertSee('aria-valuemax="100"', false);
+    $response->assertSee('aria-label="Persentase kehadiran"', false);
     $response->assertSee('Total Hadir');
+    $response->assertSee('Masuk kelas');
     $response->assertSee('Total Izin');
+    $response->assertSee('Dihitung hadir');
     $response->assertSee('Total Sakit');
     $response->assertSee('Total Alpa');
+    $response->assertSee('Mengurangi %');
     $response->assertSee('75%');
+    $response->assertSee('Lihat Riwayat');
+    $response->assertSee('Riwayat & Persentase Mapel', false);
 });
 
 test('siswa hanya dapat melihat datanya sendiri (AB-08)', function () {
@@ -254,4 +271,15 @@ test('AB-08: filter status bekerja bersama filter periode, tanggal, dan mapel', 
 
     $response->assertStatus(200);
     $response->assertSee('DemamBerdarah');
+});
+
+test('dashboard siswa menampilkan teks ringkas saat belum ada jadwal hari ini dan belum ada data absensi', function () {
+    Carbon::setTestNow('2026-09-27 08:00:00'); // Minggu
+
+    $response = $this->actingAs($this->user)->get(route('siswa.dashboard'));
+    $response->assertStatus(200);
+    $response->assertSee('Tidak ada Jadwal hari ini.');
+    $response->assertSee('Tidak ada Mapel yang dijadwalkan hari ini.');
+    $response->assertSee('Belum ada data');
+    $response->assertSee('dari 0 pertemuan');
 });

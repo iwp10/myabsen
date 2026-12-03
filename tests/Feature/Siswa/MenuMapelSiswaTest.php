@@ -75,6 +75,10 @@ test('AB-08: daftar mata pelajaran hanya memuat mapel kelas siswa itu pada perio
     $response = $this->actingAs($this->userSiswa)->get(route('siswa.mapel'));
 
     $response->assertStatus(200);
+    $response->assertDontSee('bg-blue-600');
+    $response->assertDontSee('Portal Siswa');
+    $response->assertSee('Lihat Jadwal');
+    $response->assertSee('Buka Jadwal');
     $response->assertSee('Matematika');
     $response->assertSee('MTK');
     $response->assertSee('Bahasa Inggris');

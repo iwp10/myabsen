@@ -127,7 +127,7 @@
                         Persentase Kehadiran per Mata Pelajaran
                     </h2>
                     <span class="text-xs text-slate-600 dark:text-slate-300">
-                        Klik kartu untuk melihat rincian presensi pertemuan.
+                        Ketuk kartu Mapel untuk melihat rincian pertemuan.
                     </span>
                 </div>
 
@@ -179,15 +179,15 @@
                                 <div class="pt-3 border-t-2 border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
                                     <div class="flex items-center gap-1.5 font-semibold">
                                         <span title="Hadir">H: <strong class="text-emerald-900 dark:text-emerald-300 font-extrabold">{{ $rekap->total_hadir }}</strong></span>
-                                        <span>&bull;</span>
+                                        <span>•</span>
                                         <span title="Izin">I: <strong class="text-blue-900 dark:text-blue-300 font-extrabold">{{ $rekap->total_izin }}</strong></span>
-                                        <span>&bull;</span>
+                                        <span>•</span>
                                         <span title="Sakit">S: <strong class="text-amber-900 dark:text-amber-300 font-extrabold">{{ $rekap->total_sakit }}</strong></span>
-                                        <span>&bull;</span>
+                                        <span>•</span>
                                         <span title="Alpa">A: <strong class="{{ $rekap->total_alpa > 0 ? 'text-red-900 dark:text-red-300 font-extrabold' : 'text-slate-700 dark:text-slate-300' }}">{{ $rekap->total_alpa }}</strong></span>
                                     </div>
                                     <span class="text-emerald-700 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5 font-bold text-xs">
-                                        Detail &rarr;
+                                        Detail
                                     </span>
                                 </div>
                             </a>
@@ -276,7 +276,7 @@
                     @if($riwayat->isEmpty())
                         <x-ui.empty-state
                             title="Tidak ada riwayat kehadiran"
-                            description="Belum ada catatan kehadiran yang sesuai dengan filter pencarian pada periode ini."
+                            description="Belum ada catatan absensi untuk filter yang dipilih."
                         />
                     @else
                         <div class="overflow-x-auto rounded-xl border-2 border-slate-300 dark:border-slate-600">

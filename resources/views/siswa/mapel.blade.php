@@ -8,29 +8,23 @@
     <div class="py-4 sm:py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
 
-            <!-- Banner Header Kompak -->
-            <div class="bg-blue-600 dark:bg-blue-700 rounded-2xl p-4 sm:p-6 text-white shadow-md relative overflow-hidden border-2 border-blue-700 dark:border-blue-600">
-                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white mb-1.5">
-                            SMK Mandiri 02 Balaraja &bull; Portal Siswa
-                        </span>
-                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Mata Pelajaran Kelas</h1>
-                        <p class="text-white/90 text-xs sm:text-sm mt-0.5">
-                            Siswa: <strong class="text-white font-semibold">{{ Auth::user()->name }}</strong>
-                            &bull; Kelas: <strong class="text-white font-semibold">{{ $siswa?->kelas?->nama ?? 'Belum ada kelas' }}</strong>
-                            @if($siswa?->kelas?->jurusan)
-                                <span class="text-white/80">({{ $siswa->kelas->jurusan->nama }})</span>
-                            @endif
+            <!-- Header Ringkas Mata Pelajaran Siswa (Emerald Primer) -->
+            <div class="bg-emerald-700 dark:bg-emerald-800 rounded-xl p-4 sm:p-6 text-white shadow-md border-2 border-emerald-800 dark:border-emerald-700">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="min-w-0">
+                        <h1 class="text-2xl font-bold tracking-tight text-white">Mata Pelajaran Kelas</h1>
+                        <p class="text-white/95 text-sm mt-1">
+                            Kelas: <strong class="text-white font-semibold">{{ $siswa?->kelas?->nama ?? 'Belum ada kelas' }}</strong>@if($siswa?->kelas?->jurusan) ({{ $siswa->kelas->jurusan->nama }})@endif •
+                            NIS: <strong class="text-white font-semibold">{{ $siswa?->nis ?? Auth::user()->username }}</strong>
                         </p>
                     </div>
-                    <div class="flex items-center justify-between sm:flex-col sm:items-end pt-2 sm:pt-0 border-t border-white/20 sm:border-0">
-                        <span class="text-xs text-white/80 uppercase font-medium tracking-wider">Periode Aktif</span>
-                        <span class="text-sm sm:text-base font-bold text-white">
-                            {{ $activePeriode['tahun_ajaran'] ?? '-' }} &bull; Sem {{ $activePeriode['semester'] ?? '-' }}
+                    <div class="flex flex-col items-start sm:items-end sm:text-right flex-shrink-0">
+                        <span class="text-xs text-white/90 uppercase font-medium tracking-wider">Periode Aktif</span>
+                        <span class="mt-0.5 text-sm font-semibold text-white whitespace-nowrap">
+                            {{ $activePeriode['semester'] ?? '-' }} {{ $activePeriode['tahun_ajaran'] ?? '-' }}
                         </span>
-                        <span class="text-xs text-white/90 block mt-0.5">
-                            Total: {{ $mapels->count() }} Mata Pelajaran
+                        <span class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-800 dark:bg-emerald-900 text-white border border-emerald-500/50 dark:border-emerald-600 whitespace-nowrap">
+                            {{ $mapels->count() }} Mapel
                         </span>
                     </div>
                 </div>
@@ -45,12 +39,12 @@
                             <span>Daftar Mata Pelajaran</span>
                         </h3>
                         <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                            Ketuk kartu mata pelajaran untuk melihat jadwal pembelajarannya
+                            Ketuk kartu Mapel untuk melihat Jadwal.
                         </p>
                     </div>
                     <div>
-                        <a href="{{ route('siswa.jadwal') }}" class="inline-flex items-center text-xs font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 gap-1 min-h-[44px]">
-                            <span>Lihat Jadwal Lengkap &rarr;</span>
+                        <a href="{{ route('siswa.jadwal') }}" class="inline-flex items-center px-2 rounded-lg text-xs font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 hover:underline gap-1 min-h-[44px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500">
+                            <span>Lihat Jadwal</span>
                         </a>
                     </div>
                 </div>
@@ -65,18 +59,18 @@
                             </div>
                             <h4 class="text-base font-bold text-slate-900 dark:text-white">Belum Terdaftar di Kelas</h4>
                             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
-                                Akun Anda belum terhubung dengan kelas aktif manapun. Silakan hubungi kurikulum atau wali kelas.
+                                Akun Anda belum terhubung ke Kelas aktif. Hubungi admin atau wali kelas.
                             </p>
                         </div>
                     @elseif($mapels->isEmpty())
                         {{-- Empty State: Belum Ada Mata Pelajaran --}}
                         <div class="py-10 text-center px-4">
-                            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-500/15 text-blue-900 dark:text-blue-300 mb-3 border-2 border-blue-400 dark:border-blue-500/50">
+                            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 mb-3 border-2 border-slate-300 dark:border-slate-600">
                                 <x-ui.icon name="book" size="lg" />
                             </div>
                             <h4 class="text-base font-bold text-slate-900 dark:text-white">Belum Ada Mata Pelajaran</h4>
                             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
-                                Kelas Anda belum memiliki jadwal mata pelajaran pada periode aktif ini.
+                                Kelas Anda belum memiliki Jadwal Mapel pada periode ini.
                             </p>
                         </div>
                     @else
@@ -125,7 +119,7 @@
 
                                     {{-- Footer Aksi --}}
                                     <div class="mt-3 pt-2.5 border-t-2 border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 font-bold group-hover:underline">
-                                        <span>Buka di Jadwal Pelajaran</span>
+                                        <span>Buka Jadwal</span>
                                         <x-ui.icon name="chevron-right" size="sm" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                     </div>
                                 </a>

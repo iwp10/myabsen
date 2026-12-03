@@ -128,11 +128,14 @@ test('Komponen Blade x-ui merender token desain dengan benar', function () {
     expect($badgeHtml)->toContain('<svg');
 
     // 3. x-ui.stat-card
-    $statHtml = Blade::render('<x-ui.stat-card title="Total Hadir" value="28" color="emerald" />');
+    $statHtml = Blade::render('<x-ui.stat-card title="Total Hadir" value="28" color="emerald" description="Masuk kelas" />');
     expect($statHtml)->toContain('Total Hadir');
+    expect($statHtml)->toContain('Masuk kelas');
     expect($statHtml)->toContain('28');
     expect($statHtml)->toContain('border-l-8');
     expect($statHtml)->toContain('border-2');
+    expect($statHtml)->toContain('break-words');
+    expect($statHtml)->not->toContain('truncate');
 
     // 4. x-ui.table
     $tableHtml = Blade::render('<x-ui.table><thead><tr><th>Nama</th></tr></thead><tbody><tr><td>Ali</td></tr></tbody></x-ui.table>');

@@ -14,22 +14,19 @@
                 </x-alert>
             @endif
 
-            <!-- Banner Sapaan & Identitas Siswa Kompak -->
-            <div class="bg-blue-600 dark:bg-blue-700 rounded-2xl p-4 sm:p-6 text-white shadow-md relative overflow-hidden border-2 border-blue-700 dark:border-blue-600">
-                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white mb-1.5">
-                            SMK Mandiri 02 Balaraja
-                        </span>
-                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Halo, {{ Auth::user()->name }}!</h1>
-                        <p class="text-white/90 text-xs sm:text-sm mt-0.5">
-                            Kelas: <strong class="text-white font-semibold">{{ Auth::user()->siswa?->kelas?->nama ?? '-' }}</strong> &bull;
+            <!-- Header Ringkas Siswa (Emerald Primer) -->
+            <div class="bg-emerald-700 dark:bg-emerald-800 rounded-xl p-4 sm:p-6 text-white shadow-md border-2 border-emerald-800 dark:border-emerald-700">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="min-w-0">
+                        <h1 class="text-2xl font-bold tracking-tight text-white">Halo, {{ Auth::user()->name }}!</h1>
+                        <p class="text-white/95 text-sm mt-1">
+                            Kelas: <strong class="text-white font-semibold">{{ Auth::user()->siswa?->kelas?->nama ?? '-' }}</strong> •
                             NIS: <strong class="text-white font-semibold">{{ Auth::user()->siswa?->nis ?? Auth::user()->username }}</strong>
                         </p>
                     </div>
-                    <div class="flex items-center justify-between sm:flex-col sm:items-end pt-2 sm:pt-0 border-t border-white/20 sm:border-0">
-                        <span class="text-xs text-white/80 uppercase font-medium tracking-wider">Tanggal Hari Ini</span>
-                        <span class="text-xs sm:text-sm font-bold text-white">
+                    <div class="flex flex-col items-start sm:items-end sm:text-right flex-shrink-0">
+                        <span class="text-xs text-white/90 uppercase font-medium tracking-wider">Tanggal Hari Ini</span>
+                        <span class="mt-0.5 text-sm font-semibold text-white whitespace-nowrap">
                             {{ \Illuminate\Support\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}
                         </span>
                     </div>
@@ -45,7 +42,7 @@
                             <span>Jadwal &amp; Status Hari Ini</span>
                         </h3>
                         <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                            Status absensi per mata pelajaran pada hari ini ({{ \Illuminate\Support\Carbon::now()->locale('id')->isoFormat('dddd') }})
+                            Status absensi per Mapel hari {{ \Illuminate\Support\Carbon::now()->locale('id')->isoFormat('dddd') }}.
                         </p>
                     </div>
                     <span class="text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 px-2.5 py-1 rounded-lg">
@@ -59,8 +56,8 @@
                             <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 mb-3 border border-slate-300 dark:border-slate-600">
                                 <x-ui.icon name="clock" size="lg" />
                             </div>
-                            <p class="text-base font-bold text-slate-900 dark:text-white">Tidak ada jadwal mata pelajaran hari ini</p>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Anda tidak memiliki jadwal pembelajaran yang perlu diabsen untuk hari ini.</p>
+                            <p class="text-base font-bold text-slate-900 dark:text-white">Tidak ada Jadwal hari ini.</p>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Tidak ada Mapel yang dijadwalkan hari ini.</p>
                         </div>
                     @else
                         {{-- Kartu Mobile (< md) --}}
@@ -134,7 +131,7 @@
                         <span>Rincian &amp; Persentase Kehadiran</span>
                     </h3>
                     <a href="{{ route('siswa.riwayat') }}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 hover:underline flex items-center gap-1 min-h-[44px]">
-                        <span>Lihat Riwayat Lengkap &rarr;</span>
+                        <span>Lihat Riwayat</span>
                     </a>
                 </div>
 
@@ -152,7 +149,7 @@
                                     </span>
                                 @else
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600">
-                                        Belum Ada Data
+                                        Belum ada data
                                     </span>
                                 @endif
                             </div>
@@ -162,12 +159,17 @@
                                     {{ $persentase }}%
                                 </span>
                                 <span class="text-xs text-slate-600 dark:text-slate-400">
-                                    dari {{ $totalSesi }} total pertemuan
+                                    dari {{ $totalSesi }} pertemuan
                                 </span>
                             </div>
 
                             <!-- Progress Bar Persentase -->
-                            <div class="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full mt-3 overflow-hidden">
+                            <div role="progressbar"
+                                 aria-valuenow="{{ $persentase }}"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"
+                                 aria-label="Persentase kehadiran"
+                                 class="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full mt-3 overflow-hidden">
                                 <div class="h-2.5 rounded-full transition-all duration-500 {{ $totalSesi > 0 ? ($persentase >= config('absensi.batas_kehadiran_rendah', 75) ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-red-600 dark:bg-red-400') : 'bg-slate-400' }}"
                                      style="width: {{ min(100, max(0, $persentase)) }}%;">
                                 </div>
@@ -178,19 +180,19 @@
                         <div class="mt-4 pt-3 border-t-2 border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 flex items-start gap-1.5">
                             <x-ui.icon name="info" size="sm" class="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                             <span>
-                                Rumus: <span class="font-bold text-slate-900 dark:text-slate-100">((Hadir + Izin + Sakit) / Total Pertemuan) &times; 100</span>. Kategori Alpa mengurangi persentase.
+                                Rumus: <span class="font-bold text-slate-900 dark:text-slate-100">((Hadir + Izin + Sakit) / Total Pertemuan) × 100</span>. Hanya Alpa yang mengurangi persentase.
                             </span>
                         </div>
                     </div>
 
-                    <!-- 4 Kartu Breakdown (2 Kolom di HP) -->
-                    <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- 4 Kartu Breakdown (2 Kolom) -->
+                    <div class="lg:col-span-8 grid grid-cols-2 gap-3 sm:gap-4">
                         <!-- Total Hadir -->
                         <x-ui.stat-card
                             label="Total Hadir"
                             :value="$ringkasanKehadiran['total_hadir']"
                             color="hadir"
-                            description="Mengikuti KBM"
+                            description="Masuk kelas"
                             :href="route('siswa.riwayat', ['tab' => 'semua', 'status' => 'hadir', 'periode' => 'semua'])"
                             aria-label="Lihat rincian riwayat hadir: {{ $ringkasanKehadiran['total_hadir'] }} pertemuan"
                         >
@@ -204,7 +206,7 @@
                             label="Total Izin"
                             :value="$ringkasanKehadiran['total_izin']"
                             color="izin"
-                            description="Dihitung Hadir"
+                            description="Dihitung hadir"
                             :href="route('siswa.riwayat', ['tab' => 'semua', 'status' => 'izin', 'periode' => 'semua'])"
                             aria-label="Lihat rincian riwayat izin: {{ $ringkasanKehadiran['total_izin'] }} pertemuan"
                         >
@@ -218,7 +220,7 @@
                             label="Total Sakit"
                             :value="$ringkasanKehadiran['total_sakit']"
                             color="sakit"
-                            description="Dihitung Hadir"
+                            description="Dihitung hadir"
                             :href="route('siswa.riwayat', ['tab' => 'semua', 'status' => 'sakit', 'periode' => 'semua'])"
                             aria-label="Lihat rincian riwayat sakit: {{ $ringkasanKehadiran['total_sakit'] }} pertemuan"
                         >
@@ -249,7 +251,7 @@
                 <a href="{{ route('siswa.riwayat') }}"
                    class="inline-flex items-center justify-center px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-xs gap-2 min-h-[44px]">
                     <x-ui.icon name="history" size="sm" />
-                    <span>Lihat Riwayat &amp; Persentase per Mapel</span>
+                    <span>Riwayat & Persentase Mapel</span>
                 </a>
             </div>
 
