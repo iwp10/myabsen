@@ -368,6 +368,8 @@ Pemetaan warna grafik dipusatkan di `resources/js/grafik-warna.js` (`PALET_GRAFI
 | **Segmen Sakit** | `amber-600` (`#d97706`) | **3.19:1** | `amber-400` (`#fbbf24`) | **10.69:1** | Selaras token status Sakit. |
 | **Segmen Alpa** | `red-600` (`#dc2626`) | **4.83:1** | `red-400` (`#f87171`) | **6.45:1** | Selaras token status Alpa. |
 | **Garis Tren (Netral)** | `slate-700` (`#334155`) | **10.35:1** | `slate-200` (`#e2e8f0`) | **14.48:1** | Netral, bukan warna status; tanpa area fill dan tanpa gradien. |
+| **Batang Horizontal (Normal)** | `slate-700` (`#334155`) | **10.35:1** | `slate-200` (`#e2e8f0`) | **14.48:1** | Sama dengan garis netral untuk Kelas-Mapel memenuhi target. |
+| **Batang Horizontal (Perhatian)** | `red-600` (`#dc2626`) | **4.83:1** | `red-400` (`#f87171`) | **6.45:1** | Memakai merah peringatan baku (tanpa warna status baru), wajib disertai badge teks `Perlu perhatian` (`bg-red-100 text-red-900 border-red-400 dark:bg-red-500/20 dark:text-red-300 dark:border-red-500/50`) dan angka persen. |
 | **Teks Sumbu** | `slate-600` (`#475569`) | **7.58:1** | `slate-300` (`#cbd5e1`) | **12.02:1** | Sumbu persen tetap 0% sampai 100%. |
 | **Garis Grid** | `slate-200` (`#e2e8f0`) | Dekoratif | `slate-700` (`#334155`) | Dekoratif | Garis bantu horizontal tipis. |
 | **Batas Segmen Donut** | `#ffffff` (2px) | Pemisah | `#0f172a` (2px) | Pemisah | Mengikuti latar kartu `<x-ui.card>`. |

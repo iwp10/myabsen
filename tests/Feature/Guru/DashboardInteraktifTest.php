@@ -112,6 +112,11 @@ test('dashboard guru: kartu Total Kelas dan Total Mapel memuat pemicu modal dan 
     // Tautan mengarah ke Jadwal Mengajar dengan parameter yang tepat
     $response->assertSee(route('guru.jadwal', ['kelas_id' => $this->kelasA->id]));
     $response->assertSee(route('guru.jadwal', ['mapel_id' => $this->mapel1->id]));
+
+    // Saat belum ada catatan absensi: seksi Grafik Kehadiran menampilkan empty state tanpa canvas
+    $response->assertSee('Grafik Kehadiran');
+    $response->assertSee('Belum ada data kehadiran');
+    $response->assertDontSee('<canvas', false);
 });
 
 test('dashboard guru: data modal hanya memuat kelas dan mapel guru itu saja pada periode aktif', function () {
@@ -164,11 +169,26 @@ test('AB-16: dashboard guru mengirim variabel grafikKehadiran terisolasi per gur
             && $grafik['per_kelas_mapel'][0]['di_bawah_batas'] === true;
     });
 
-    // Guru tanpa profil menerima struktur grafik kosong tanpa error
+    // Memastikan seksi grafik guru, heading h2/h3, 3 kartu grafik, tabel sr-only, dan badge Perlu perhatian tampil
+    $response->assertSee('<h2 id="judul-grafik-kehadiran-guru" class="text-lg font-bold text-slate-900 dark:text-white">', false);
+    $response->assertSee('Grafik Kehadiran');
+    $response->assertSee('Periode aktif: 2026/2027 Ganjil');
+    $response->assertSee('Komposisi Status');
+    $response->assertSee('Kehadiran per Bulan');
+    $response->assertSee('Kehadiran per Kelas-Mapel');
+    $response->assertSee('<canvas x-ref="canvas" role="img"', false);
+    $response->assertSee('<table class="sr-only">', false);
+    $response->assertSee('Perlu perhatian');
+    $response->assertSee('50%');
+    $response->assertDontSee('Belum ada data kehadiran');
+
+    // Guru tanpa profil menerima struktur grafik kosong tanpa error dan tanpa canvas
     $userGuruTanpaProfil = User::factory()->create(['role' => 'guru']);
     $resTanpaProfil = $this->actingAs($userGuruTanpaProfil)->get(route('guru.dashboard'));
     $resTanpaProfil->assertStatus(200);
     $resTanpaProfil->assertViewHas('grafikKehadiran', fn (array $grafik): bool => $grafik['is_kosong'] === true && $grafik['per_kelas_mapel'] === []);
+    $resTanpaProfil->assertSee('Belum ada data kehadiran');
+    $resTanpaProfil->assertDontSee('<canvas', false);
 
     // Akses role lain tetap ditolak 403
     $admin = User::factory()->create(['role' => 'admin']);

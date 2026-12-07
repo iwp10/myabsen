@@ -245,6 +245,46 @@
                 </div>
             </div>
 
+            <!-- 3. GRAFIK KEHADIRAN (SEMUA PERIODE) -->
+            <section aria-labelledby="judul-grafik-kehadiran-siswa" class="space-y-4">
+                <div>
+                    <h2 id="judul-grafik-kehadiran-siswa" class="text-base font-bold text-slate-900 dark:text-white">
+                        Grafik Kehadiran
+                    </h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        {{ $grafikKehadiran['periode']['label'] ?? 'Semua periode' }}
+                    </p>
+                </div>
+
+                @if ($grafikKehadiran['is_kosong'])
+                    <x-ui.grafik-kehadiran
+                        jenis="donut"
+                        judul="Komposisi Status"
+                        :subjudul="$grafikKehadiran['periode']['label'] ?? 'Semua periode'"
+                        :data="$grafikKehadiran"
+                        empty-title="Belum ada data kehadiran"
+                        empty-message="Grafik akan tampil setelah ada catatan absensi."
+                    />
+                @else
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <x-ui.grafik-kehadiran
+                            jenis="donut"
+                            judul="Komposisi Status"
+                            :subjudul="number_format($grafikKehadiran['komposisi']['total'], 0, ',', '.') . ' catatan absensi'"
+                            :data="$grafikKehadiran"
+                            class="lg:col-span-1"
+                        />
+                        <x-ui.grafik-kehadiran
+                            jenis="garis"
+                            judul="Kehadiran per Bulan"
+                            :subjudul="$grafikKehadiran['periode']['label'] ?? 'Semua periode'"
+                            :data="$grafikKehadiran"
+                            class="lg:col-span-2"
+                        />
+                    </div>
+                @endif
+            </section>
+
             <!-- Tombol Aksi Tambahan -->
             <div class="flex justify-end pt-2">
                 <a href="{{ route('siswa.riwayat') }}"

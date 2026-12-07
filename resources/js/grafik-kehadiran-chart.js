@@ -1,5 +1,7 @@
 import {
     ArcElement,
+    BarController,
+    BarElement,
     CategoryScale,
     Chart,
     DoughnutController,
@@ -18,6 +20,8 @@ Chart.register(
     PointElement,
     DoughnutController,
     ArcElement,
+    BarController,
+    BarElement,
     LinearScale,
     CategoryScale,
     Tooltip
@@ -27,7 +31,7 @@ Chart.register(
  * Merender instance Chart.js pada elemen canvas target.
  *
  * @param {HTMLCanvasElement} canvas
- * @param {'garis'|'donut'} jenis
+ * @param {'garis'|'donut'|'batang_horizontal'} jenis
  * @param {Object|Array} data
  * @param {{ isDark?: boolean, reducedMotion?: boolean }} opsi
  * @returns {Chart}

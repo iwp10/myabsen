@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PALET_GRAFIK, ambilPaletTema } from '../grafik-warna.js';
 import {
+    bangunKonfigurasiBatangHorizontal,
     bangunKonfigurasiDonut,
     bangunKonfigurasiGaris,
     bangunKonfigurasiGrafik,
@@ -105,16 +106,57 @@ test('6. bangunKonfigurasiGrafik mendukung objek penuh dari service dan menolak 
     const payload = {
         komposisi: { hadir: 3, izin: 1, sakit: 0, alpa: 0, total: 4, persen: { hadir: 75, izin: 25, sakit: 0, alpa: 0 } },
         tren: [{ bulan: '2026-09', label: 'September 2026', persen: 100, jumlah_catatan: 4 }],
+        per_kelas_mapel: [
+            { kelas: 'X RPL 1', mapel: 'Algoritma', persen: 66.67, total_catatan: 3, di_bawah_batas: true },
+            { kelas: 'XI RPL 1', mapel: 'Basis Data', persen: 100, total_catatan: 4, di_bawah_batas: false },
+        ],
         is_kosong: false,
     };
 
     const garis = bangunKonfigurasiGrafik('garis', payload, { reducedMotion: true });
     const donut = bangunKonfigurasiGrafik('donut', payload, { reducedMotion: false });
+    const batang = bangunKonfigurasiGrafik('batang_horizontal', payload, { reducedMotion: true });
 
     assert.equal(garis.type, 'line');
     assert.equal(garis.options.animation, false);
     assert.equal(donut.type, 'doughnut');
     assert.deepEqual(donut.options.animation, { duration: 250 });
+    assert.equal(batang.type, 'bar');
+    assert.equal(batang.options.indexAxis, 'y');
 
-    assert.throws(() => bangunKonfigurasiGrafik('batang', payload), /Jenis grafik tidak didukung/);
+    assert.throws(() => bangunKonfigurasiGrafik('radar', payload), /Jenis grafik tidak didukung/);
+});
+
+test('7. bangunKonfigurasiBatangHorizontal memakai urutan dan penanda di_bawah_batas apa adanya dari server', () => {
+    const items = [
+        { kelas: 'X RPL 1', mapel: 'Algoritma', persen: 66.67, total_catatan: 3, di_bawah_batas: true },
+        { kelas: 'XI RPL 1', mapel: 'Basis Data', persen: 75, total_catatan: 4, di_bawah_batas: false },
+    ];
+
+    const configTerang = bangunKonfigurasiBatangHorizontal(items, { isDark: false, reducedMotion: false });
+    const configGelap = bangunKonfigurasiBatangHorizontal(items, { isDark: true, reducedMotion: true });
+
+    assert.equal(configTerang.type, 'bar');
+    assert.equal(configTerang.options.indexAxis, 'y');
+    assert.deepEqual(configTerang.data.labels, ['X RPL 1 - Algoritma', 'XI RPL 1 - Basis Data']);
+    assert.deepEqual(configTerang.data.datasets[0].data, [66.67, 75]);
+    assert.deepEqual(configTerang.data.datasets[0].backgroundColor, [
+        PALET_GRAFIK.terang.batang.perhatian,
+        PALET_GRAFIK.terang.batang.normal,
+    ]);
+    assert.deepEqual(configGelap.data.datasets[0].backgroundColor, [
+        PALET_GRAFIK.gelap.batang.perhatian,
+        PALET_GRAFIK.gelap.batang.normal,
+    ]);
+    assert.equal(configTerang.options.scales.x.min, 0);
+    assert.equal(configTerang.options.scales.x.max, 100);
+    assert.equal(configGelap.options.animation, false);
+    assert.equal(
+        configTerang.options.plugins.tooltip.callbacks.label({ parsed: { x: 66.67 }, dataIndex: 0 }),
+        'Kehadiran: 66,67% (3 catatan, Perlu perhatian)'
+    );
+    assert.equal(
+        configTerang.options.plugins.tooltip.callbacks.label({ parsed: { x: 75 }, dataIndex: 1 }),
+        'Kehadiran: 75% (4 catatan)'
+    );
 });

@@ -24,6 +24,10 @@ export const PALET_GRAFIK = {
             alpa: '#dc2626',  // red-600 (4.83:1 di atas #ffffff)
         },
         garis: '#334155',      // slate-700 (10.35:1 di atas #ffffff)
+        batang: {
+            normal: '#334155',    // slate-700 (10.35:1 di atas #ffffff; sama dengan garis netral)
+            perhatian: '#dc2626', // red-600 (4.83:1 di atas #ffffff; sama dengan token alpa/peringatan)
+        },
         latarKartu: '#ffffff', // bg-white
         teksSumbu: '#475569',  // slate-600 (7.58:1 di atas #ffffff)
         grid: '#e2e8f0',       // slate-200
@@ -41,6 +45,10 @@ export const PALET_GRAFIK = {
             alpa: '#f87171',  // red-400 (6.45:1 di atas #0f172a)
         },
         garis: '#e2e8f0',      // slate-200 (14.48:1 di atas #0f172a)
+        batang: {
+            normal: '#e2e8f0',    // slate-200 (14.48:1 di atas #0f172a; sama dengan garis netral)
+            perhatian: '#f87171', // red-400 (6.45:1 di atas #0f172a; sama dengan token alpa/peringatan)
+        },
         latarKartu: '#0f172a', // dark:bg-slate-900
         teksSumbu: '#cbd5e1',  // slate-300 (12.02:1 di atas #0f172a)
         grid: '#334155',       // slate-700

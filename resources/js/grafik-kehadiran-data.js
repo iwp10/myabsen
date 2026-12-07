@@ -212,9 +212,109 @@ export function bangunKonfigurasiDonut(komposisi = {}, opsi = {}) {
 }
 
 /**
- * Dispatcher tunggal pembangunan konfigurasi grafik berdasarkan jenis ('garis' atau 'donut').
+ * Bangun konfigurasi Chart.js untuk grafik batang horizontal kehadiran per Kelas-Mapel.
+ * Memakai data per_kelas_mapel apa adanya dari server (sudah terurut dari persen terendah dan
+ * sudah memiliki penanda di_bawah_batas; tidak menghitung ulang persentase atau ambang di JS).
+ * Tidak memakai warna status baru: batang normal memakai warna netral dan di bawah batas memakai merah peringatan baku.
  *
- * @param {'garis'|'donut'} jenis
+ * @param {Array<{kelas: string, mapel: string, persen: number, total_catatan: number, di_bawah_batas: boolean}>} perKelasMapel
+ * @param {{ isDark?: boolean, reducedMotion?: boolean }} [opsi]
+ */
+export function bangunKonfigurasiBatangHorizontal(perKelasMapel = [], opsi = {}) {
+    const { isDark = false, reducedMotion = false } = opsi;
+    const palet = ambilPaletTema(isDark);
+    const daftar = Array.isArray(perKelasMapel) ? perKelasMapel : [];
+
+    const labels = daftar.map((item) => `${String(item.kelas ?? '')} - ${String(item.mapel ?? '')}`);
+    const values = daftar.map((item) => {
+        const val = Number(item.persen);
+
+        return Number.isFinite(val) ? val : 0;
+    });
+    const catatanList = daftar.map((item) => Math.max(0, Math.round(Number(item.total_catatan) || 0)));
+    const perhatianList = daftar.map((item) => Boolean(item.di_bawah_batas));
+    const colors = perhatianList.map((isPerhatian) => (isPerhatian ? palet.batang.perhatian : palet.batang.normal));
+
+    return {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'Kehadiran',
+                    data: values,
+                    backgroundColor: colors,
+                    borderRadius: 4,
+                    maxBarThickness: 24,
+                },
+            ],
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: reducedMotion ? false : { duration: 250 },
+            plugins: {
+                legend: {
+                    display: false,
+                },
+                tooltip: {
+                    backgroundColor: palet.tooltip.latar,
+                    titleColor: palet.tooltip.teks,
+                    bodyColor: palet.tooltip.teks,
+                    borderColor: palet.tooltip.border,
+                    borderWidth: 1,
+                    padding: 10,
+                    displayColors: false,
+                    callbacks: {
+                        label(ctx) {
+                            const persen = formatPersen(ctx.parsed?.x ?? 0);
+                            const jumlah = formatJumlah(catatanList[ctx.dataIndex] ?? 0);
+                            const penanda = perhatianList[ctx.dataIndex] ? ', Perlu perhatian' : '';
+
+                            return `Kehadiran: ${persen} (${jumlah} catatan${penanda})`;
+                        },
+                    },
+                },
+            },
+            scales: {
+                x: {
+                    min: 0,
+                    max: 100,
+                    border: {
+                        display: false,
+                    },
+                    grid: {
+                        color: palet.grid,
+                    },
+                    ticks: {
+                        stepSize: 25,
+                        color: palet.teksSumbu,
+                        callback(value) {
+                            return formatPersen(value);
+                        },
+                    },
+                },
+                y: {
+                    border: {
+                        display: false,
+                    },
+                    grid: {
+                        display: false,
+                    },
+                    ticks: {
+                        color: palet.teksSumbu,
+                    },
+                },
+            },
+        },
+    };
+}
+
+/**
+ * Dispatcher tunggal pembangunan konfigurasi grafik berdasarkan jenis ('garis', 'donut', atau 'batang_horizontal').
+ *
+ * @param {'garis'|'donut'|'batang_horizontal'} jenis
  * @param {Object|Array} data
  * @param {{ isDark?: boolean, reducedMotion?: boolean }} [opsi]
  */
@@ -229,6 +329,12 @@ export function bangunKonfigurasiGrafik(jenis, data, opsi = {}) {
         const komposisi = data?.komposisi ?? data ?? {};
 
         return bangunKonfigurasiDonut(komposisi, opsi);
+    }
+
+    if (jenis === 'batang_horizontal') {
+        const perKelasMapel = Array.isArray(data) ? data : (data?.per_kelas_mapel ?? []);
+
+        return bangunKonfigurasiBatangHorizontal(perKelasMapel, opsi);
     }
 
     throw new Error(`Jenis grafik tidak didukung: ${jenis}`);

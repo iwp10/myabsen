@@ -133,7 +133,10 @@ test('siswa dapat melihat rincian breakdown kehadiran dan persentase di dashboar
     $response->assertSee('Halo, '.$this->user->name.'!');
     $response->assertSee('Tanggal Hari Ini');
     $response->assertSee('whitespace-nowrap');
-    $response->assertDontSee('bg-blue-600');
+    // Banner header siswa memakai emerald primer, bukan banner biru lama non-Izin (bg-blue-600 dark:bg-blue-700);
+    // bg-blue-600 kini dipakai secara sah sebagai swatch status Izin pada legenda grafik donut.
+    $response->assertSee('bg-emerald-700 dark:bg-emerald-800 rounded-xl', false);
+    $response->assertDontSee('bg-blue-600 dark:bg-blue-700', false);
     $response->assertDontSee('sm:grid-cols-4');
     $response->assertDontSee('Mengikuti KBM');
     $response->assertDontSee('Lihat Riwayat Lengkap');
@@ -288,6 +291,10 @@ test('dashboard siswa menampilkan teks ringkas saat belum ada jadwal hari ini da
     $response->assertSee('Tidak ada Mapel yang dijadwalkan hari ini.');
     $response->assertSee('Belum ada data');
     $response->assertSee('dari 0 pertemuan');
+    $response->assertSee('Grafik Kehadiran');
+    $response->assertSee('Semua periode');
+    $response->assertSee('Belum ada data kehadiran');
+    $response->assertDontSee('<canvas', false);
     $response->assertViewHas('grafikKehadiran', fn (array $grafik): bool => $grafik['is_kosong'] === true && $grafik['periode']['cakupan'] === 'semua');
 });
 
@@ -332,11 +339,26 @@ test('AB-16: dashboard siswa mengirim variabel grafikKehadiran semua periode ter
             && $grafik['tren'][1]['bulan'] === '2026-09';
     });
 
-    // Siswa tanpa profil menerima struktur grafik kosong tanpa error
+    // Memastikan seksi grafik siswa, heading h2/h3, 2 kartu grafik, legenda HTML, dan tabel sr-only tampil
+    $response->assertSee('<h2 id="judul-grafik-kehadiran-siswa" class="text-base font-bold text-slate-900 dark:text-white">', false);
+    $response->assertSee('Grafik Kehadiran');
+    $response->assertSee('Semua periode');
+    $response->assertSee('Komposisi Status');
+    $response->assertSee('Kehadiran per Bulan');
+    $response->assertSee('<canvas x-ref="canvas" role="img"', false);
+    $response->assertSee('<table class="sr-only">', false);
+    $response->assertSee('1 (50%)');
+    $response->assertSee('Februari 2026');
+    $response->assertSee('September 2026');
+    $response->assertDontSee('Belum ada data kehadiran');
+
+    // Siswa tanpa profil menerima struktur grafik kosong tanpa error dan tanpa canvas
     $userSiswaTanpaProfil = User::factory()->create(['role' => 'siswa']);
     $resTanpaProfil = $this->actingAs($userSiswaTanpaProfil)->get(route('siswa.dashboard'));
     $resTanpaProfil->assertStatus(200);
     $resTanpaProfil->assertViewHas('grafikKehadiran', fn (array $grafik): bool => $grafik['is_kosong'] === true && $grafik['tren'] === []);
+    $resTanpaProfil->assertSee('Belum ada data kehadiran');
+    $resTanpaProfil->assertDontSee('<canvas', false);
 
     // Akses role lain tetap ditolak 403
     $admin = User::factory()->create(['role' => 'admin']);

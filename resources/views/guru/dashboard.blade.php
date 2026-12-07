@@ -317,6 +317,52 @@
                     @endif
                 </div>
             </div>
+
+            <!-- Grafik Kehadiran Periode Aktif (Di Bagian Bawah agar Isi Absensi tetap di atas pada HP) -->
+            <section aria-labelledby="judul-grafik-kehadiran-guru" class="space-y-4">
+                <div>
+                    <h2 id="judul-grafik-kehadiran-guru" class="text-lg font-bold text-slate-900 dark:text-white">
+                        Grafik Kehadiran
+                    </h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        Periode aktif: {{ $grafikKehadiran['periode']['tahun_ajaran'] ?? '-' }} {{ $grafikKehadiran['periode']['semester'] ?? '-' }}
+                    </p>
+                </div>
+
+                @if ($grafikKehadiran['is_kosong'])
+                    <x-ui.grafik-kehadiran
+                        jenis="garis"
+                        judul="Kehadiran per Bulan"
+                        :subjudul="'Periode aktif: ' . ($grafikKehadiran['periode']['tahun_ajaran'] ?? '-') . ' ' . ($grafikKehadiran['periode']['semester'] ?? '-')"
+                        :data="$grafikKehadiran"
+                        empty-title="Belum ada data kehadiran"
+                        empty-message="Grafik akan tampil setelah absensi dicatat pada periode aktif."
+                    />
+                @else
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <x-ui.grafik-kehadiran
+                            jenis="donut"
+                            judul="Komposisi Status"
+                            :subjudul="number_format($grafikKehadiran['komposisi']['total'], 0, ',', '.') . ' catatan absensi'"
+                            :data="$grafikKehadiran"
+                            class="lg:col-span-1"
+                        />
+                        <x-ui.grafik-kehadiran
+                            jenis="garis"
+                            judul="Kehadiran per Bulan"
+                            :subjudul="'Periode aktif: ' . ($grafikKehadiran['periode']['tahun_ajaran'] ?? '-') . ' ' . ($grafikKehadiran['periode']['semester'] ?? '-')"
+                            :data="$grafikKehadiran"
+                            class="lg:col-span-2"
+                        />
+                    </div>
+                    <x-ui.grafik-kehadiran
+                        jenis="batang_horizontal"
+                        judul="Kehadiran per Kelas-Mapel"
+                        :subjudul="'Diurutkan dari persentase terendah (' . ($grafikKehadiran['periode']['tahun_ajaran'] ?? '-') . ' ' . ($grafikKehadiran['periode']['semester'] ?? '-') . ')'"
+                        :data="$grafikKehadiran"
+                    />
+                @endif
+            </section>
         </div>
     </div>
 
