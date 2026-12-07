@@ -150,6 +150,12 @@ test('siswa dapat melihat rincian breakdown kehadiran dan persentase di dashboar
     $response->assertSee('Total Alpa');
     $response->assertSee('Mengurangi %');
     $response->assertSee('75%');
+    $response->assertSee('Jadwal & Status Hari Ini', false);
+    $response->assertSee('Rincian & Persentase Kehadiran', false);
+    $response->assertDontSee('Jadwal &amp; Status Hari Ini', false);
+    $response->assertDontSee('Rincian &amp; Persentase Kehadiran', false);
+    $response->assertSee('<h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">', false);
+    $response->assertSee('focus-visible:ring-4 focus-visible:ring-emerald-500', false);
     $response->assertSee('Lihat Riwayat');
     $response->assertSee('Riwayat & Persentase Mapel', false);
 });

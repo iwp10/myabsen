@@ -45,6 +45,8 @@ test('AB-03: jadwal 7 hari terakhir yang belum diabsen dihitung pada pengingat d
     $response->assertSee('Jadwal 7 hari terakhir yang sudah masuk jam mengajar.');
     $response->assertSee('Pemrograman Web');
     $response->assertSee('X RPL 1');
+    $response->assertSee('text-emerald-800', false);
+    $response->assertSee('focus-visible:ring-4 focus-visible:ring-emerald-500', false);
     $response->assertSee(route('guru.absensi.show', ['jadwal' => $jadwalSenin->id, 'tanggal' => '2026-09-21']));
     $response->assertSee(route('guru.koreksi-absensi'));
 

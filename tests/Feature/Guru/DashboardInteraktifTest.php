@@ -84,9 +84,15 @@ test('dashboard guru: kartu Total Kelas dan Total Mapel memuat pemicu modal dan 
     $response->assertSee('role="button"', false);
     $response->assertSee('tabindex="0"', false);
 
-    // Kartu menampilkan angka yang sesuai (2 kelas, 2 mapel)
+    // Kartu menampilkan angka yang sesuai (2 kelas, 2 mapel) dengan warna netral tanpa badge redundan
     $response->assertSee('Daftar Kelas');
     $response->assertSee('Daftar Mapel');
+    $response->assertDontSee('Klik rincian');
+    $response->assertSee('border-l-slate-600 dark:border-l-slate-400', false);
+    $response->assertDontSee('border-l-blue-600');
+    $response->assertDontSee('border-l-teal-600');
+    $response->assertSee('<h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">', false);
+    $response->assertSee('focus-visible:ring-4 focus-visible:ring-emerald-500', false);
 
     // Modal kelas: memuat kelas guru login, bukan kelas guru lain
     $response->assertSee('X RPL 1');

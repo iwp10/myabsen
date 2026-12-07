@@ -378,6 +378,7 @@ class TampilanKonsistenTest extends TestCase
             Ui::table(),
             Ui::tableHeader(),
             Ui::statBorder('emerald'),
+            Ui::statBorder('netral'),
             Ui::rekapCard('hadir'),
             Ui::rekapAngka('hadir'),
             Ui::rekapLabel(),

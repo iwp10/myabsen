@@ -52,11 +52,10 @@
                      @click="$dispatch('open-modal', 'modal-daftar-kelas')"
                      @keydown.enter="$dispatch('open-modal', 'modal-daftar-kelas')"
                      @keydown.space.prevent="$dispatch('open-modal', 'modal-daftar-kelas')"
-                     class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-5 shadow-xs dark:shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/5 border-2 border-slate-300 dark:border-slate-600 border-l-8 border-l-blue-600 dark:border-l-blue-400 hover:border-slate-400 dark:hover:border-slate-500 transition duration-150 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50">
+                     class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-5 shadow-xs dark:shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/5 border-2 border-slate-300 dark:border-slate-600 border-l-8 border-l-slate-600 dark:border-l-slate-400 hover:border-slate-400 dark:hover:border-slate-500 transition duration-150 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50">
                     <div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Total Kelas</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300 border border-blue-400 dark:border-blue-500/50">Klik rincian</span>
                         </div>
                         <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                             {{ $total_kelas }}
@@ -78,11 +77,10 @@
                      @click="$dispatch('open-modal', 'modal-daftar-mapel')"
                      @keydown.enter="$dispatch('open-modal', 'modal-daftar-mapel')"
                      @keydown.space.prevent="$dispatch('open-modal', 'modal-daftar-mapel')"
-                     class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-5 shadow-xs dark:shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/5 border-2 border-slate-300 dark:border-slate-600 border-l-8 border-l-indigo-600 dark:border-l-indigo-400 hover:border-slate-400 dark:hover:border-slate-500 transition duration-150 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50">
+                     class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-5 shadow-xs dark:shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/5 border-2 border-slate-300 dark:border-slate-600 border-l-8 border-l-slate-600 dark:border-l-slate-400 hover:border-slate-400 dark:hover:border-slate-500 transition duration-150 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/50">
                     <div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Total Mapel</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-400 dark:border-indigo-500/50">Klik rincian</span>
                         </div>
                         <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                             {{ $total_mapel }}
@@ -100,13 +98,13 @@
                 <x-ui.stat-card
                     label="Total Jadwal"
                     :value="$total_jadwal"
-                    color="teal"
+                    color="netral"
                     description="Jadwal mingguan"
                     :href="route('guru.koreksi-absensi')"
                     class="col-span-2 lg:col-span-1"
                 >
                     <x-slot:iconSlot>
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-teal-700 dark:text-teal-400" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M11 15h1" /><path d="M12 15v3" /></svg>
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700 dark:text-slate-200" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M11 15h1" /><path d="M12 15v3" /></svg>
                     </x-slot:iconSlot>
                 </x-ui.stat-card>
             </div>
@@ -123,13 +121,13 @@
                             @endif
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">
+                            <h2 class="text-sm font-bold text-slate-900 dark:text-white">
                                 @if(($pengingatBelumDiabsen['total'] ?? 0) > 0)
                                     <span>{{ $pengingatBelumDiabsen['total'] }} Jadwal belum diabsen</span>
                                 @else
                                     <span>Semua Jadwal sudah diabsen.</span>
                                 @endif
-                            </h4>
+                            </h2>
                             <p class="text-xs text-slate-600 dark:text-slate-300">
                                 @if(($pengingatBelumDiabsen['total'] ?? 0) > 0)
                                     Jadwal 7 hari terakhir yang sudah masuk jam mengajar.
@@ -150,21 +148,21 @@
                     <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                         @foreach($pengingatBelumDiabsen['items'] as $item)
                             <a href="{{ route('guru.absensi.show', ['jadwal' => $item->jadwal_id, 'tanggal' => $item->tanggal]) }}"
-                               class="group block p-3 rounded-xl border-2 border-amber-300 dark:border-amber-500/50 bg-amber-100 dark:bg-amber-500/15 hover:bg-amber-200 dark:hover:bg-amber-500/25 transition">
+                               class="group block p-3 rounded-xl border-2 border-amber-300 dark:border-amber-500/50 bg-amber-100 dark:bg-amber-500/15 hover:bg-amber-200 dark:hover:bg-amber-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition">
                                 <div class="flex items-center justify-between gap-1 mb-1">
                                     <span class="text-[11px] font-bold text-amber-900 dark:text-amber-300">
                                         {{ $item->tanggal_label }}
                                     </span>
-                                    <span class="text-[10px] text-slate-600 dark:text-slate-300 font-mono">
+                                    <span class="text-[11px] text-slate-600 dark:text-slate-300 font-mono">
                                         {{ $item->jam_mulai }} - {{ $item->jam_selesai }}
                                     </span>
                                 </div>
-                                <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors truncate">
+                                <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors truncate">
                                     {{ $item->mapel_nama }}
                                 </div>
                                 <div class="text-xs text-slate-700 dark:text-slate-300 mt-0.5 flex items-center justify-between">
                                     <span>Kelas: {{ $item->kelas_nama }}</span>
-                                    <span class="text-emerald-700 dark:text-emerald-400 font-semibold group-hover:translate-x-0.5 transition-transform text-[11px]">
+                                    <span class="text-emerald-800 dark:text-emerald-400 font-semibold group-hover:translate-x-0.5 transition-transform text-[11px]">
                                         Isi Absensi
                                     </span>
                                 </div>
@@ -178,7 +176,7 @@
             <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xs border-2 border-slate-300 dark:border-slate-600 overflow-hidden">
                 <div class="p-5 border-b-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-emerald-700 dark:text-emerald-400">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                 <path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
@@ -187,7 +185,7 @@
                                 <path d="M4 11l16 0" />
                             </svg>
                             Jadwal Mengajar Hari Ini
-                        </h3>
+                        </h2>
                         <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                             Daftar Jadwal mengajar hari ini.
                         </p>
@@ -196,7 +194,7 @@
                         <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 px-2.5 py-1 rounded-md">
                             {{ $tanggal->isoFormat('dddd') }}
                         </span>
-                        <a href="{{ route('guru.koreksi-absensi') }}" class="inline-flex items-center px-3.5 py-1.5 min-h-[44px] bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 text-xs font-semibold rounded-lg shadow-xs transition gap-1.5">
+                        <a href="{{ route('guru.koreksi-absensi') }}" class="inline-flex items-center px-3.5 py-1.5 min-h-[44px] bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 text-xs font-semibold rounded-lg shadow-xs focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition gap-1.5">
                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                 <path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6" />
@@ -228,7 +226,7 @@
                                 Periksa Jadwal lain atau buka riwayat Absensi.
                             </p>
                             <div class="mt-5 flex flex-wrap justify-center gap-3">
-                                <a href="{{ route('guru.koreksi-absensi') }}" class="inline-flex items-center min-h-[44px] px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 text-xs font-semibold uppercase tracking-widest rounded-lg shadow-xs transition gap-2">
+                                <a href="{{ route('guru.koreksi-absensi') }}" class="inline-flex items-center min-h-[44px] px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 text-xs font-semibold uppercase tracking-widest rounded-lg shadow-xs focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition gap-2">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
                                         <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                         <path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6" />
@@ -239,7 +237,7 @@
                                     </svg>
                                     Jadwal & Koreksi Absensi
                                 </a>
-                                <a href="{{ route('guru.riwayat') }}" class="inline-flex items-center min-h-[44px] px-4 py-2 bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-xs font-semibold uppercase tracking-widest rounded-lg shadow-xs transition gap-2">
+                                <a href="{{ route('guru.riwayat') }}" class="inline-flex items-center min-h-[44px] px-4 py-2 bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-xs font-semibold uppercase tracking-widest rounded-lg shadow-xs focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition gap-2">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
                                         <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                         <path d="M12 8l0 4l2 2" />
@@ -256,7 +254,7 @@
                                     <div>
                                         <div class="flex justify-between items-start mb-2">
                                             <div>
-                                                <h4 class="font-bold text-lg text-slate-900 dark:text-white">{{ $jadwal->mapel->nama }}</h4>
+                                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">{{ $jadwal->mapel->nama }}</h3>
                                                 <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Kelas: <span class="text-slate-900 dark:text-white font-bold">{{ $jadwal->kelas->nama }}</span></p>
                                             </div>
                                             <div class="text-right">
@@ -327,15 +325,15 @@
         <div class="p-6 bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-2xl">
             <div class="flex items-center justify-between pb-4 border-b-2 border-slate-200 dark:border-slate-700">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-700 dark:text-emerald-400" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"><path d="M3 21l18 0" /><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" /></svg>
                         Daftar Kelas
-                    </h3>
+                    </h2>
                     <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                         Periode aktif: {{ $activePeriode['semester'] ?? '-' }} {{ $activePeriode['tahun_ajaran'] ?? '-' }}
                     </p>
                 </div>
-                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-kelas')" class="text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Tutup">
+                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-kelas')" class="text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Tutup">
                     <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
@@ -343,11 +341,11 @@
             <div class="mt-4 max-h-96 overflow-y-auto space-y-2">
                 @forelse($daftarKelas as $item)
                     <a href="{{ route('guru.jadwal', ['kelas_id' => $item['id']]) }}"
-                       class="group flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 bg-slate-50 dark:bg-slate-800/80 transition">
+                       class="group flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 bg-slate-50 dark:bg-slate-800/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition">
                         <div>
-                            <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                                 {{ $item['nama'] }}
-                            </h4>
+                            </h3>
                             <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                                 {{ $item['jurusan'] }} • {{ $item['jumlah_jadwal'] }} Jadwal
                             </p>
@@ -365,7 +363,7 @@
 
             <div class="mt-5 pt-3 border-t-2 border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs text-slate-600 dark:text-slate-300">
                 <span>Total: <strong>{{ count($daftarKelas) }}</strong> Kelas</span>
-                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-kelas')" class="px-3.5 py-2 min-h-[44px] bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-500 text-slate-900 dark:text-slate-100 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-kelas')" class="px-3.5 py-2 min-h-[44px] bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-500 text-slate-900 dark:text-slate-100 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition">
                     Tutup
                 </button>
             </div>
@@ -377,15 +375,15 @@
         <div class="p-6 bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-2xl">
             <div class="flex items-center justify-between pb-4 border-b-2 border-slate-200 dark:border-slate-700">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-700 dark:text-indigo-400" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /></svg>
                         Daftar Mapel
-                    </h3>
+                    </h2>
                     <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                         Periode aktif: {{ $activePeriode['semester'] ?? '-' }} {{ $activePeriode['tahun_ajaran'] ?? '-' }}
                     </p>
                 </div>
-                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-mapel')" class="text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Tutup">
+                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-mapel')" class="text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Tutup">
                     <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
@@ -393,14 +391,14 @@
             <div class="mt-4 max-h-96 overflow-y-auto space-y-2">
                 @forelse($daftarMapel as $item)
                     <a href="{{ route('guru.jadwal', ['mapel_id' => $item['id']]) }}"
-                       class="group flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50 dark:bg-slate-800/80 transition">
+                       class="group flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50 dark:bg-slate-800/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition">
                         <div>
                             <div class="flex items-center gap-2">
-                                <h4 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400 transition-colors">
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400 transition-colors">
                                     {{ $item['nama'] }}
-                                </h4>
+                                </h3>
                                 @if(!empty($item['kode']) && $item['kode'] !== '-')
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono">
+                                    <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono">
                                         {{ $item['kode'] }}
                                     </span>
                                 @endif
@@ -422,7 +420,7 @@
 
             <div class="mt-5 pt-3 border-t-2 border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs text-slate-600 dark:text-slate-300">
                 <span>Total: <strong>{{ count($daftarMapel) }}</strong> Mapel</span>
-                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-mapel')" class="px-3.5 py-2 min-h-[44px] bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-500 text-slate-900 dark:text-slate-100 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                <button type="button" @click="$dispatch('close-modal', 'modal-daftar-mapel')" class="px-3.5 py-2 min-h-[44px] bg-white dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-500 text-slate-900 dark:text-slate-100 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition">
                     Tutup
                 </button>
             </div>

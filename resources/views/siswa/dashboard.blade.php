@@ -37,10 +37,10 @@
             <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xs border-2 border-slate-300 dark:border-slate-600 overflow-hidden">
                 <div class="p-4 sm:p-5 border-b-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-between gap-3">
                     <div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <x-ui.icon name="calendar" size="md" class="text-emerald-700 dark:text-emerald-400" />
-                            <span>Jadwal &amp; Status Hari Ini</span>
-                        </h3>
+                            <span>Jadwal & Status Hari Ini</span>
+                        </h2>
                         <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                             Status absensi per Mapel hari {{ \Illuminate\Support\Carbon::now()->locale('id')->isoFormat('dddd') }}.
                         </p>
@@ -71,9 +71,9 @@
                                         <x-ui.status-badge :status="$item['status_value']" />
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-base text-slate-900 dark:text-white leading-snug">
+                                        <h3 class="font-bold text-base text-slate-900 dark:text-white leading-snug">
                                             {{ $item['jadwal']->mapel->nama }}
-                                        </h4>
+                                        </h3>
                                         <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
                                             Guru: <strong class="text-slate-800 dark:text-slate-200">{{ $item['jadwal']->guru->user->name }}</strong>
                                         </p>
@@ -121,16 +121,15 @@
             @php
                 $persentase = $ringkasanKehadiran['persentase'] ?? 0;
                 $totalSesi = $ringkasanKehadiran['total_sesi'] ?? 0;
-                $isTargetReached = $persentase >= 80;
             @endphp
 
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <x-ui.icon name="chart-bar" size="md" class="text-emerald-700 dark:text-emerald-400" />
-                        <span>Rincian &amp; Persentase Kehadiran</span>
-                    </h3>
-                    <a href="{{ route('siswa.riwayat') }}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 hover:underline flex items-center gap-1 min-h-[44px]">
+                        <span>Rincian & Persentase Kehadiran</span>
+                    </h2>
+                    <a href="{{ route('siswa.riwayat') }}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 hover:underline rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 flex items-center gap-1 min-h-[44px]">
                         <span>Lihat Riwayat</span>
                     </a>
                 </div>
@@ -249,7 +248,7 @@
             <!-- Tombol Aksi Tambahan -->
             <div class="flex justify-end pt-2">
                 <a href="{{ route('siswa.riwayat') }}"
-                   class="inline-flex items-center justify-center px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-xs gap-2 min-h-[44px]">
+                   class="inline-flex items-center justify-center px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 rounded-xl font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500 transition shadow-xs gap-2 min-h-[44px]">
                     <x-ui.icon name="history" size="sm" />
                     <span>Riwayat & Persentase Mapel</span>
                 </a>

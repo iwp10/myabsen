@@ -137,6 +137,12 @@ test('Komponen Blade x-ui merender token desain dengan benar', function () {
     expect($statHtml)->toContain('break-words');
     expect($statHtml)->not->toContain('truncate');
 
+    // Varian netral untuk kartu master data (tidak memakai warna status kehadiran)
+    $statNetralHtml = Blade::render('<x-ui.stat-card label="Total Siswa" value="120" color="netral" description="Siswa aktif" />');
+    expect($statNetralHtml)->toContain('border-l-8');
+    expect($statNetralHtml)->toContain('border-l-slate-600');
+    expect($statNetralHtml)->toContain('dark:border-l-slate-400');
+
     // 4. x-ui.table
     $tableHtml = Blade::render('<x-ui.table><thead><tr><th>Nama</th></tr></thead><tbody><tr><td>Ali</td></tr></tbody></x-ui.table>');
     expect($tableHtml)->toContain('responsive-stack-table');

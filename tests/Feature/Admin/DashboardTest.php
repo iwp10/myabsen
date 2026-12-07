@@ -54,6 +54,12 @@ test('admin can access dashboard and view master data statistics', function () {
     $response->assertSee('Ubah atau isi absensi Siswa pada tanggal sebelumnya.');
     $response->assertSee('Tambah, impor Excel, dan ubah data Siswa.');
     $response->assertSee('Atur Jadwal Mapel, Kelas, dan Guru pengajar.');
+    $response->assertSee('Buka Koreksi');
+    $response->assertSee('border-l-slate-600 dark:border-l-slate-400', false);
+    $response->assertSee('text-slate-700 dark:text-slate-200', false);
+    $response->assertDontSee('text-amber-600');
+    $response->assertSee('<h2 class="text-lg font-bold text-slate-900 dark:text-white">', false);
+    $response->assertSee('<h3 class="mt-3 text-sm font-bold', false);
     $response->assertSee(route('admin.laporan.index'));
     $response->assertSee(route('admin.siswa.index'));
 });
