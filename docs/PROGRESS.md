@@ -25,6 +25,7 @@ MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan S
 | 10 | Improvement Arsitektur & Pembersihan Kode | Agent | main | selesai |
 | 11 | Pembaruan Tampilan Frontend (Tahap 1, 2A, & Mobile Guru-Siswa) | Agent | feat/mobile-guru-siswa | selesai |
 | 12 | Grafik Kehadiran Dashboard Admin | Agent | - | selesai |
+| 13 | Grafik Kehadiran Dashboard Guru & Siswa | Agent | - | dikerjakan |
 
 ## Checklist per fase
 
@@ -179,6 +180,12 @@ MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan S
 - [x] Tahap 1: Pengujian otomatis service (AB-15) dan dashboard admin
 - [x] Tahap 2: Visualisasi grafik pada tampilan dashboard admin (`resources/views/admin/dashboard.blade.php`) melalui komponen dapat-pakai-ulang `<x-ui.grafik-kehadiran>` dan modul Chart.js lazy-loaded (`grafik-warna.js`, `grafik-kehadiran-data.js`, `grafik-kehadiran-chart.js`, `grafik-kehadiran.js`)
 
+### Fase 13: Grafik Kehadiran Dashboard Guru & Siswa
+- [x] Tahap 1: Pembaruan `docs/PRD.md` (fitur dashboard guru & siswa, aturan bisnis AB-16, log keputusan) dan `docs/PROGRESS.md`
+- [x] Tahap 1: Refaktor helper pembangun komposisi & tren bersama di `AbsensiService`, penambahan `getDataGrafikKehadiranGuru()` (periode aktif, `per_kelas_mapel`) dan `getDataGrafikKehadiranSiswa()` (semua periode, selaras `getRingkasanKehadiranSiswa()`), serta pengiriman `$grafikKehadiran` dari controller guru dan siswa
+- [x] Tahap 1: Pengujian otomatis service (AB-16) dan akses dashboard guru & siswa
+- [ ] Tahap 2: Visualisasi grafik pada tampilan dashboard guru dan siswa
+
 ## Catatan dan hambatan
 Tulis satu baris per catatan dengan format: `tanggal | fase | catatan`.
 2026-09-21 | 3,6,7,8 | Fase 3, 6, 7, 8 ditunda untuk fokus MVP/BETA (Fase 1, 2, 4, 5). Master data digenerate via Seeder.
@@ -228,6 +235,7 @@ Tulis satu baris per catatan dengan format: `tanggal | fase | catatan`.
 2026-10-25 | 4,5,11 | fix: koreksi tiga bug mobile guru & siswa (feat/mobile-guru-siswa): (1) kelengkapan 21 pustaka ikon x-ui.icon (penanganan exception di testing dan fallback lingkaran netral di produksi) dan pembuatan komponen x-ui.back-button untuk seluruh halaman turunan; (2) eliminasi escape ganda entitas HTML (&RARR;, &rarr;, dll.) di {{ }} dan prop komponen diganti Unicode/ikon, disertai penegak baru R11 dan test render bebas escape ganda; (3) standarisasi tombol status absensi kata penuh ("Hadir", "Izin", "Sakit", "Alpa") pada x-ui.segmented-status (grid 2 di <360px dan 4 di >=360px) serta ringkasan melekat x-ui.ringkasan-sticky; seluruh 392 test PHP dan 14 test JS PASS.
 2026-12-07 | 12 | feat: Tahap 1 grafik kehadiran dashboard admin (dokumen PRD AB-15, method agregasi AbsensiService::getDataGrafikKehadiranAdmin memakai ulang AB-07 dan Ui::namaBulanIndo dengan 1 query agregat per kebutuhan tanpa N+1, pengiriman variabel dari Admin\DashboardController, serta pengujian service dan akses dashboard; tanpa perubahan view, Chart.js, migrasi, atau route baru).
 2026-12-07 | 12 | feat: Tahap 2 grafik kehadiran dashboard admin (pasang chart.js ^4.6.3 tree-shaken & dynamic import, pemetaan warna WCAG di resources/js/grafik-warna.js, logika murni + 6 unit test JS di resources/js/tests/grafik-kehadiran.test.js, komponen dapat-pakai-ulang x-ui.grafik-kehadiran dengan legenda HTML, tabel sr-only, MutationObserver tema gelap, prefers-reduced-motion, dan empty state di admin/dashboard.blade.php, serta token grafik di docs/DESAIN.md).
+2026-12-07 | 13 | feat: Tahap 1 grafik kehadiran dashboard guru & siswa (dokumen PRD AB-16, helper pembangun komposisi/tren bersama di AbsensiService, method getDataGrafikKehadiranGuru periode aktif + per_kelas_mapel dan getDataGrafikKehadiranSiswa semua periode selaras getRingkasanKehadiranSiswa, pengiriman $grafikKehadiran dari Guru\AbsensiController::dashboard & Siswa\DashboardController::dashboard, serta test isolasi/performa/akses; tanpa perubahan view, migrasi, atau route baru).
 
 ## Backlog teknis (belum dikerjakan)
 

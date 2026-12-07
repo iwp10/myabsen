@@ -38,7 +38,9 @@ class DashboardController extends Controller
                 'persentase' => 0.0,
             ];
 
-        return view('siswa.dashboard', compact('statusHariIni', 'ringkasanKehadiran'));
+        $grafikKehadiran = $this->absensiService->getDataGrafikKehadiranSiswa($siswa?->id);
+
+        return view('siswa.dashboard', compact('statusHariIni', 'ringkasanKehadiran', 'grafikKehadiran'));
     }
 
     public function riwayat(RiwayatSiswaFilterRequest $request)

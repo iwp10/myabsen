@@ -52,6 +52,12 @@ class AbsensiController extends Controller
             ];
 
         $pengingatBelumDiabsen = $this->absensiService->getRingkasanJadwalBelumDiabsenGuru($request->user()->id);
+        $activePeriode = $stats['active_periode'];
+        $grafikKehadiran = $this->absensiService->getDataGrafikKehadiranGuru(
+            $guru?->id,
+            $activePeriode['tahun_ajaran'] ?? null,
+            $activePeriode['semester'] ?? null
+        );
 
         return view('guru.dashboard', [
             'jadwalHariIni' => $jadwalHariIni,
@@ -61,8 +67,9 @@ class AbsensiController extends Controller
             'total_jadwal' => $stats['total_jadwal'],
             'daftarKelas' => $stats['daftar_kelas'],
             'daftarMapel' => $stats['daftar_mapel'],
-            'activePeriode' => $stats['active_periode'],
+            'activePeriode' => $activePeriode,
             'pengingatBelumDiabsen' => $pengingatBelumDiabsen,
+            'grafikKehadiran' => $grafikKehadiran,
         ]);
     }
 

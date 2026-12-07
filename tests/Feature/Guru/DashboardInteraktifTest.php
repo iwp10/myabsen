@@ -1,11 +1,16 @@
 <?php
 
+use App\Enums\StatusKehadiran;
+use App\Models\DetailAbsensi;
 use App\Models\Guru;
 use App\Models\Jadwal;
 use App\Models\Jurusan;
 use App\Models\Kelas;
 use App\Models\Mapel;
+use App\Models\SesiAbsensi;
+use App\Models\Siswa;
 use App\Models\User;
+use App\Services\PeriodeService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -118,4 +123,56 @@ test('dashboard guru: data modal hanya memuat kelas dan mapel guru itu saja pada
     $response->assertSee('XII TKJ 1');
     $response->assertSee('Jaringan Nirkabel Khusus');
     $response->assertDontSee('PBO');
+});
+
+test('AB-16: dashboard guru mengirim variabel grafikKehadiran terisolasi per guru dan periode aktif, serta menolak role lain', function () {
+    app(PeriodeService::class)->setPeriodeAktif('2026/2027', 'Ganjil');
+
+    $siswa1 = Siswa::factory()->create(['kelas_id' => $this->kelasA->id]);
+    $siswa2 = Siswa::factory()->create(['kelas_id' => $this->kelasA->id]);
+
+    $jadwalBudi = Jadwal::where('guru_id', $this->guru->id)->first();
+    $jadwalLain = Jadwal::where('guru_id', $this->guruLain->id)->first();
+
+    $sesiBudi = SesiAbsensi::create([
+        'jadwal_id' => $jadwalBudi->id,
+        'tanggal' => '2026-09-07',
+        'diabsen_oleh' => $this->guruUser->id,
+    ]);
+    DetailAbsensi::create(['sesi_absensi_id' => $sesiBudi->id, 'siswa_id' => $siswa1->id, 'status' => StatusKehadiran::HADIR]);
+    DetailAbsensi::create(['sesi_absensi_id' => $sesiBudi->id, 'siswa_id' => $siswa2->id, 'status' => StatusKehadiran::ALPA]);
+
+    // Data guru lain (tidak boleh masuk grafik Budi)
+    $sesiLain = SesiAbsensi::create([
+        'jadwal_id' => $jadwalLain->id,
+        'tanggal' => '2026-09-10',
+        'diabsen_oleh' => $this->guruLainUser->id,
+    ]);
+    DetailAbsensi::create(['sesi_absensi_id' => $sesiLain->id, 'siswa_id' => $siswa1->id, 'status' => StatusKehadiran::HADIR]);
+
+    $response = $this->actingAs($this->guruUser)->get(route('guru.dashboard'));
+    $response->assertStatus(200);
+    $response->assertViewHas('grafikKehadiran', function (array $grafik): bool {
+        return $grafik['is_kosong'] === false
+            && $grafik['komposisi']['hadir'] === 1
+            && $grafik['komposisi']['alpa'] === 1
+            && $grafik['komposisi']['total'] === 2
+            && $grafik['komposisi']['persen_kehadiran'] === 50.0
+            && count($grafik['tren']) === 1
+            && $grafik['tren'][0]['bulan'] === '2026-09'
+            && count($grafik['per_kelas_mapel']) === 1
+            && $grafik['per_kelas_mapel'][0]['di_bawah_batas'] === true;
+    });
+
+    // Guru tanpa profil menerima struktur grafik kosong tanpa error
+    $userGuruTanpaProfil = User::factory()->create(['role' => 'guru']);
+    $resTanpaProfil = $this->actingAs($userGuruTanpaProfil)->get(route('guru.dashboard'));
+    $resTanpaProfil->assertStatus(200);
+    $resTanpaProfil->assertViewHas('grafikKehadiran', fn (array $grafik): bool => $grafik['is_kosong'] === true && $grafik['per_kelas_mapel'] === []);
+
+    // Akses role lain tetap ditolak 403
+    $admin = User::factory()->create(['role' => 'admin']);
+    $siswaUser = User::factory()->create(['role' => 'siswa']);
+    $this->actingAs($admin)->get(route('guru.dashboard'))->assertStatus(403);
+    $this->actingAs($siswaUser)->get(route('guru.dashboard'))->assertStatus(403);
 });

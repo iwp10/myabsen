@@ -288,4 +288,59 @@ test('dashboard siswa menampilkan teks ringkas saat belum ada jadwal hari ini da
     $response->assertSee('Tidak ada Mapel yang dijadwalkan hari ini.');
     $response->assertSee('Belum ada data');
     $response->assertSee('dari 0 pertemuan');
+    $response->assertViewHas('grafikKehadiran', fn (array $grafik): bool => $grafik['is_kosong'] === true && $grafik['periode']['cakupan'] === 'semua');
+});
+
+test('AB-16: dashboard siswa mengirim variabel grafikKehadiran semua periode terisolasi per siswa dan menolak role lain', function () {
+    $mapel = Mapel::factory()->create(['nama' => 'Bahasa Indonesia']);
+    $kelasLama = Kelas::factory()->create(['tahun_ajaran' => '2025/2026', 'semester' => 'Genap']);
+
+    $jadwalLama = Jadwal::factory()->create([
+        'kelas_id' => $kelasLama->id,
+        'mapel_id' => $mapel->id,
+        'tahun_ajaran' => '2025/2026',
+        'semester' => 'Genap',
+    ]);
+    $jadwalAktif = Jadwal::factory()->create([
+        'kelas_id' => $this->kelas->id,
+        'mapel_id' => $mapel->id,
+        'tahun_ajaran' => '2026/2027',
+        'semester' => 'Ganjil',
+    ]);
+
+    $sesiLama = SesiAbsensi::factory()->create(['jadwal_id' => $jadwalLama->id, 'tanggal' => '2026-02-10']);
+    $sesiAktif = SesiAbsensi::factory()->create(['jadwal_id' => $jadwalAktif->id, 'tanggal' => '2026-09-10']);
+
+    DetailAbsensi::factory()->create(['sesi_absensi_id' => $sesiLama->id, 'siswa_id' => $this->siswa->id, 'status' => StatusKehadiran::HADIR]);
+    DetailAbsensi::factory()->create(['sesi_absensi_id' => $sesiAktif->id, 'siswa_id' => $this->siswa->id, 'status' => StatusKehadiran::ALPA]);
+
+    // Data siswa lain tidak boleh bocor
+    $siswaLain = Siswa::factory()->create(['kelas_id' => $this->kelas->id]);
+    DetailAbsensi::factory()->create(['sesi_absensi_id' => $sesiAktif->id, 'siswa_id' => $siswaLain->id, 'status' => StatusKehadiran::HADIR]);
+
+    $response = $this->actingAs($this->user)->get(route('siswa.dashboard'));
+    $response->assertStatus(200);
+    $response->assertViewHas('grafikKehadiran', function (array $grafik): bool {
+        return $grafik['is_kosong'] === false
+            && $grafik['periode']['cakupan'] === 'semua'
+            && $grafik['komposisi']['hadir'] === 1
+            && $grafik['komposisi']['alpa'] === 1
+            && $grafik['komposisi']['total'] === 2
+            && $grafik['komposisi']['persen_kehadiran'] === 50.0
+            && count($grafik['tren']) === 2
+            && $grafik['tren'][0]['bulan'] === '2026-02'
+            && $grafik['tren'][1]['bulan'] === '2026-09';
+    });
+
+    // Siswa tanpa profil menerima struktur grafik kosong tanpa error
+    $userSiswaTanpaProfil = User::factory()->create(['role' => 'siswa']);
+    $resTanpaProfil = $this->actingAs($userSiswaTanpaProfil)->get(route('siswa.dashboard'));
+    $resTanpaProfil->assertStatus(200);
+    $resTanpaProfil->assertViewHas('grafikKehadiran', fn (array $grafik): bool => $grafik['is_kosong'] === true && $grafik['tren'] === []);
+
+    // Akses role lain tetap ditolak 403
+    $admin = User::factory()->create(['role' => 'admin']);
+    $guru = User::factory()->create(['role' => 'guru']);
+    $this->actingAs($admin)->get(route('siswa.dashboard'))->assertStatus(403);
+    $this->actingAs($guru)->get(route('siswa.dashboard'))->assertStatus(403);
 });
