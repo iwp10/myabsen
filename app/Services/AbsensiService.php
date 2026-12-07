@@ -10,6 +10,7 @@ use App\Models\Mapel;
 use App\Models\SesiAbsensi;
 use App\Models\Siswa;
 use App\Models\User;
+use App\Support\Ui;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -1121,6 +1122,165 @@ class AbsensiService
         return [
             'total' => $belumDiabsenList->count(),
             'items' => $belumDiabsenList->take(3),
+        ];
+    }
+
+    /**
+     * Mendapatkan data agregasi grafik kehadiran seluruh sekolah pada periode aktif (AB-15):
+     * 1. Komposisi jumlah catatan detail_absensi per status (hadir, izin, sakit, alpa) beserta total dan persentase tiap status.
+     * 2. Tren persentase kehadiran bulanan (memakai ulang rumus AB-07 via hitungPersentaseKehadiran),
+     *    diurutkan kronologis dengan label bulan Indonesia (Ui::namaBulanIndo), tanpa memplot bulan kosong.
+     *
+     * Konsisten dengan laporan: catatan siswa nonaktif (soft delete) yang memiliki riwayat tetap dihitung.
+     * Menggunakan satu query agregat untuk komposisi dan satu query agregat (tanggal + status) untuk tren
+     * lalu digabungkan ke bulan di PHP agar bebas N+1 dan portabel lintas driver database.
+     *
+     * @return array{
+     *     periode: array{tahun_ajaran: ?string, semester: ?string},
+     *     komposisi: array{
+     *         hadir: int,
+     *         izin: int,
+     *         sakit: int,
+     *         alpa: int,
+     *         total: int,
+     *         persen: array{hadir: float, izin: float, sakit: float, alpa: float},
+     *         persen_kehadiran: float,
+     *     },
+     *     tren: array<int, array{bulan: string, label: string, persen: float, jumlah_catatan: int}>,
+     *     is_kosong: bool,
+     * }
+     */
+    public function getDataGrafikKehadiranAdmin(?string $tahunAjaran = null, ?string $semester = null): array
+    {
+        if ($tahunAjaran === null || $semester === null) {
+            $activePeriode = $this->getActivePeriode();
+            $tahunAjaran ??= $activePeriode['tahun_ajaran'] ?? null;
+            $semester ??= $activePeriode['semester'] ?? null;
+        }
+
+        $hadirKey = StatusKehadiran::HADIR->value;
+        $izinKey = StatusKehadiran::IZIN->value;
+        $sakitKey = StatusKehadiran::SAKIT->value;
+        $alpaKey = StatusKehadiran::ALPA->value;
+
+        $komposisiCounts = [
+            $hadirKey => 0,
+            $izinKey => 0,
+            $sakitKey => 0,
+            $alpaKey => 0,
+        ];
+
+        $komposisiRows = DB::table('detail_absensi')
+            ->join('sesi_absensi', 'detail_absensi.sesi_absensi_id', '=', 'sesi_absensi.id')
+            ->join('jadwal', 'sesi_absensi.jadwal_id', '=', 'jadwal.id')
+            ->when($tahunAjaran, fn ($q) => $q->where('jadwal.tahun_ajaran', $tahunAjaran))
+            ->when($semester, fn ($q) => $q->where('jadwal.semester', $semester))
+            ->select('detail_absensi.status', DB::raw('COUNT(detail_absensi.id) as jumlah'))
+            ->groupBy('detail_absensi.status')
+            ->get();
+
+        foreach ($komposisiRows as $row) {
+            $status = (string) $row->status;
+            if (array_key_exists($status, $komposisiCounts)) {
+                $komposisiCounts[$status] = (int) $row->jumlah;
+            }
+        }
+
+        $totalHadir = $komposisiCounts[$hadirKey];
+        $totalIzin = $komposisiCounts[$izinKey];
+        $totalSakit = $komposisiCounts[$sakitKey];
+        $totalAlpa = $komposisiCounts[$alpaKey];
+        $totalCatatan = $totalHadir + $totalIzin + $totalSakit + $totalAlpa;
+
+        $hitungPorsi = static fn (int $jumlah): float => $totalCatatan > 0
+            ? round(($jumlah / $totalCatatan) * 100, 2)
+            : 0.0;
+
+        $trenRows = DB::table('detail_absensi')
+            ->join('sesi_absensi', 'detail_absensi.sesi_absensi_id', '=', 'sesi_absensi.id')
+            ->join('jadwal', 'sesi_absensi.jadwal_id', '=', 'jadwal.id')
+            ->when($tahunAjaran, fn ($q) => $q->where('jadwal.tahun_ajaran', $tahunAjaran))
+            ->when($semester, fn ($q) => $q->where('jadwal.semester', $semester))
+            ->select(
+                'sesi_absensi.tanggal',
+                'detail_absensi.status',
+                DB::raw('COUNT(detail_absensi.id) as jumlah')
+            )
+            ->groupBy('sesi_absensi.tanggal', 'detail_absensi.status')
+            ->orderBy('sesi_absensi.tanggal', 'asc')
+            ->get();
+
+        $perBulan = [];
+        foreach ($trenRows as $row) {
+            $tanggalStr = (string) $row->tanggal;
+            if (! preg_match('/^(\d{4})-(\d{2})/', $tanggalStr, $matches)) {
+                continue;
+            }
+
+            $bulanKey = $matches[1].'-'.$matches[2];
+            $status = (string) $row->status;
+            $jumlah = (int) $row->jumlah;
+
+            if (! isset($perBulan[$bulanKey])) {
+                $perBulan[$bulanKey] = [
+                    'tahun' => $matches[1],
+                    'bulan_int' => (int) $matches[2],
+                    $hadirKey => 0,
+                    $izinKey => 0,
+                    $sakitKey => 0,
+                    $alpaKey => 0,
+                    'total' => 0,
+                ];
+            }
+
+            if (array_key_exists($status, $komposisiCounts)) {
+                $perBulan[$bulanKey][$status] += $jumlah;
+                $perBulan[$bulanKey]['total'] += $jumlah;
+            }
+        }
+
+        ksort($perBulan);
+
+        $tren = [];
+        foreach ($perBulan as $bulanKey => $dataBulan) {
+            if ($dataBulan['total'] <= 0) {
+                continue;
+            }
+
+            $tren[] = [
+                'bulan' => $bulanKey,
+                'label' => Ui::namaBulanIndo($dataBulan['bulan_int']).' '.$dataBulan['tahun'],
+                'persen' => $this->hitungPersentaseKehadiran(
+                    $dataBulan[$hadirKey],
+                    $dataBulan[$izinKey],
+                    $dataBulan[$sakitKey],
+                    $dataBulan['total']
+                ),
+                'jumlah_catatan' => $dataBulan['total'],
+            ];
+        }
+
+        return [
+            'periode' => [
+                'tahun_ajaran' => $tahunAjaran,
+                'semester' => $semester,
+            ],
+            'komposisi' => [
+                'hadir' => $totalHadir,
+                'izin' => $totalIzin,
+                'sakit' => $totalSakit,
+                'alpa' => $totalAlpa,
+                'total' => $totalCatatan,
+                'persen' => [
+                    'hadir' => $hitungPorsi($totalHadir),
+                    'izin' => $hitungPorsi($totalIzin),
+                    'sakit' => $hitungPorsi($totalSakit),
+                    'alpa' => $hitungPorsi($totalAlpa),
+                ],
+                'persen_kehadiran' => $this->hitungPersentaseKehadiran($totalHadir, $totalIzin, $totalSakit, $totalCatatan),
+            ],
+            'tren' => $tren,
+            'is_kosong' => $totalCatatan === 0,
         ];
     }
 }

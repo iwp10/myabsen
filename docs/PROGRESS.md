@@ -24,6 +24,7 @@ MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan S
 | 9 | Fitur Tambahan & Aksesibilitas | Agent | main | selesai |
 | 10 | Improvement Arsitektur & Pembersihan Kode | Agent | main | selesai |
 | 11 | Pembaruan Tampilan Frontend (Tahap 1, 2A, & Mobile Guru-Siswa) | Agent | feat/mobile-guru-siswa | selesai |
+| 12 | Grafik Kehadiran Dashboard Admin | Agent | - | dikerjakan |
 
 ## Checklist per fase
 
@@ -172,6 +173,12 @@ MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan S
   - Restrukturisasi 8 view Guru & Siswa: dashboard ramah layar pertama, jadwal mengajar/pelajaran & koreksi absensi berbasis accordion per hari (hari ini terbuka bawaan dengan lencana khusus), form absensi tombol simpan `sticky bottom-0`, riwayat kartu informatif, dan eliminasi geser horizontal pada layar 320px–412px.
   - Penegak otomatis konsistensi R1 sampai R11 di `tests/Unit/TampilanKonsistenTest.php` serta feature test `GuruSiswaMobileTest`.
 
+### Fase 12: Grafik Kehadiran Dashboard Admin
+- [x] Tahap 1: Pembaruan `docs/PRD.md` (fitur dashboard admin, aturan bisnis AB-15, log keputusan) dan `docs/PROGRESS.md`
+- [x] Tahap 1: Agregasi data komposisi status dan tren bulanan periode aktif di `AbsensiService` (reuse AB-07, tanpa N+1, portabel lintas driver DB) dan pengiriman variabel dari `Admin\DashboardController`
+- [x] Tahap 1: Pengujian otomatis service (AB-15) dan dashboard admin
+- [ ] Tahap 2: Visualisasi grafik pada tampilan dashboard admin (`resources/views/admin/dashboard.blade.php`)
+
 ## Catatan dan hambatan
 Tulis satu baris per catatan dengan format: `tanggal | fase | catatan`.
 2026-09-21 | 3,6,7,8 | Fase 3, 6, 7, 8 ditunda untuk fokus MVP/BETA (Fase 1, 2, 4, 5). Master data digenerate via Seeder.
@@ -219,6 +226,7 @@ Tulis satu baris per catatan dengan format: `tanggal | fase | catatan`.
 2026-10-24 | 3,11 | feat: pembaruan tampilan mobile master data admin Tahap 2A (Siswa, Guru, Kelas, Mapel, Jurusan, Jadwal) mencakup daftar, filter-bar 1 kolom, form create & edit, SATU markup tabel-menjadi-kartu (responsive-stack-table dengan data-label), bilah x-ui.pilih-semua di HP, floating bottom action bar dengan safe-area, helper badge Ui::badgeHari & Ui::badgeSemester, penegak R1-R6 diperluas ke 18 view admin, serta penegak baru R7 (tabel bertumpuk) dan R8 (anti-duplikasi checkbox) (seluruh 379 test PHP dan 10 test JS PASS).
 2026-10-24 | 4,5,11 | feat: rancang ulang pengalaman mobile untuk role Guru dan Siswa (layar 320px–412px): bilah navigasi bawah x-ui.bottom-nav (Ui::bottomNavLinks(), safe-area, auto-hide di form absensi), panel filter lipat x-ui.filter-panel dengan chip aktif, segmented status form absensi x-ui.segmented-status 4 radio ramah jempol, ringkasan sticky x-ui.ringkasan-sticky dan tombol Semua Hadir (modul murni JS absensi-form.js + unit test Node), accordion jadwal mingguan & koreksi per hari, peremajaan 8 view guru & siswa bebas geser horizontal, penegak R9 & R10 di TampilanKonsistenTest, serta feature test GuruSiswaMobileTest.
 2026-10-25 | 4,5,11 | fix: koreksi tiga bug mobile guru & siswa (feat/mobile-guru-siswa): (1) kelengkapan 21 pustaka ikon x-ui.icon (penanganan exception di testing dan fallback lingkaran netral di produksi) dan pembuatan komponen x-ui.back-button untuk seluruh halaman turunan; (2) eliminasi escape ganda entitas HTML (&RARR;, &rarr;, dll.) di {{ }} dan prop komponen diganti Unicode/ikon, disertai penegak baru R11 dan test render bebas escape ganda; (3) standarisasi tombol status absensi kata penuh ("Hadir", "Izin", "Sakit", "Alpa") pada x-ui.segmented-status (grid 2 di <360px dan 4 di >=360px) serta ringkasan melekat x-ui.ringkasan-sticky; seluruh 392 test PHP dan 14 test JS PASS.
+2026-12-07 | 12 | feat: Tahap 1 grafik kehadiran dashboard admin (dokumen PRD AB-15, method agregasi AbsensiService::getDataGrafikKehadiranAdmin memakai ulang AB-07 dan Ui::namaBulanIndo dengan 1 query agregat per kebutuhan tanpa N+1, pengiriman variabel dari Admin\DashboardController, serta pengujian service dan akses dashboard; tanpa perubahan view, Chart.js, migrasi, atau route baru).
 
 ## Backlog teknis (belum dikerjakan)
 

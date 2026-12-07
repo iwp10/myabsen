@@ -181,6 +181,7 @@ class Ui
             'alpa', 'red', 'merah', 'danger' => 'border-l-8 border-l-red-600 dark:border-l-red-400',
             'indigo', 'purple', 'ungu' => 'border-l-8 border-l-indigo-600 dark:border-l-indigo-400',
             'teal' => 'border-l-8 border-l-teal-600 dark:border-l-teal-400',
+            'netral', 'slate', 'neutral' => 'border-l-8 border-l-slate-600 dark:border-l-slate-400',
             default => 'border-l-8 border-l-slate-400 dark:border-l-slate-500',
         };
     }

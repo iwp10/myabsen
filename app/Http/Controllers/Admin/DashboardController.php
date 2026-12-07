@@ -7,13 +7,15 @@ use App\Models\Guru;
 use App\Models\Kelas;
 use App\Models\Mapel;
 use App\Models\Siswa;
+use App\Services\AbsensiService;
 use App\Services\PeriodeService;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     public function __construct(
-        protected PeriodeService $periodeService
+        protected PeriodeService $periodeService,
+        protected AbsensiService $absensiService
     ) {}
 
     /**
@@ -29,6 +31,10 @@ class DashboardController extends Controller
         $activePeriode = $this->periodeService->getActivePeriode();
         $saranPeriode = $this->periodeService->getSaranPeriode();
         $isBerbedaDenganSaran = $this->periodeService->isPeriodeBerbedaDenganSaran();
+        $grafikKehadiran = $this->absensiService->getDataGrafikKehadiranAdmin(
+            $activePeriode['tahun_ajaran'],
+            $activePeriode['semester']
+        );
 
         return view('admin.dashboard', compact(
             'total_siswa',
@@ -37,7 +43,8 @@ class DashboardController extends Controller
             'total_mapel',
             'activePeriode',
             'saranPeriode',
-            'isBerbedaDenganSaran'
+            'isBerbedaDenganSaran',
+            'grafikKehadiran'
         ));
     }
 }
