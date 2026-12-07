@@ -1,0 +1,65 @@
+# Deploy produksi MyAbsen di VPS: aplikasi + MySQL 8 + Caddy (HTTPS otomatis).
+# Panduan: docs/DEPLOY.md. Nilai rahasia dibaca dari file .env di folder yang sama.
+services:
+  app:
+    build: .
+    image: myabsen-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 10000
+      DB_HOST: db
+      DB_PORT: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "10000"
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Jakarta
+    # Disetel hemat memori untuk VPS kecil (RAM 1 GB)
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=50
+      - --skip-name-resolve
+    # Terbuka di IP publik port 3307 untuk TablePlus. Akses luar hanya memakai user read-only
+    # (DB_READONLY_USERNAME) yang wajib SSL; lihat docs/DEPLOY.md.
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

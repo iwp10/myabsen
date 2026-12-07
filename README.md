@@ -59,7 +59,7 @@ Menu pada sidebar Guru (dan 4 tab bilah navigasi bawah di HP):
 3. **Jadwal & Koreksi Absensi:** Mengakses jadwal mengajar dan mengoreksi/mengisi susulan absensi dalam jendela **7 hari terakhir** (hari ini s.d. H-6 yang harinya cocok) berbasis accordion per hari.
 4. **Riwayat Absensi:** Meninjau riwayat kehadiran dalam format dua tingkat: kartu Kelas-Mapel pada periode terpilih dan tabel matriks pertemuan (P1..Pn) dengan penanda kehadiran rendah ("Perlu perhatian") bagi siswa di bawah ambang batas, serta ekspor rekapitulasi kelas yang diampu ke format Excel multi-sheet.
 
-Form Absensi Guru dirancang khusus untuk kenyamanan layar sentuh: seluruh siswa default **Hadir**, kontrol status pilihan kata penuh (**Hadir**, **Izin**, **Sakit**, **Alpa**), bilah ringkasan sticky dan tombol cepat "Semua Hadir", input keterangan kondisional saat non-Hadir, tombol kembali terstandar, dan tombol Simpan melekat di dasar layar (*sticky bottom-0*).
+Form Absensi Guru dirancang khusus untuk kenyamanan layar sentuh: seluruh siswa default **Hadir**, kontrol status pilihan kata penuh (**Hadir**, **Izin**, **Sakit**, **Alpa**), bilah ringkasan sticky dan tindakan cepat massal "Semua Hadir" serta "Semua Alpa" (didukung panel konfirmasi dua langkah di tempat yang menyebut jumlah siswa terdampak), input keterangan kondisional saat non-Hadir, tombol kembali terstandar, dan tombol Simpan melekat di dasar layar (*sticky bottom-0*).
 
 ### Siswa (Read-Only)
 Menu pada sidebar Siswa (dan 4 tab bilah navigasi bawah di HP):
@@ -253,13 +253,13 @@ MyAbsen dilengkapi pengujian otomatis menyeluruh untuk menjamin keandalan aturan
    ```bash
    php artisan test
    ```
-   *Status saat ini:* **392 test lulus (2627 assertions)**. Pengujian ini berjalan secara otomatis di database MySQL `myabsen_test` (sesuai konfigurasi `phpunit.xml`) sehingga tidak mengganggu data di database utama `myabsen`.
+   *Status saat ini:* **400 test lulus (2691 assertions)**. Pengujian ini berjalan secara otomatis di database MySQL `myabsen_test` (sesuai konfigurasi `phpunit.xml`) sehingga tidak mengganggu data di database utama `myabsen`.
 
 2. **Pengujian Logika JavaScript (Node.js test runner bawaan):**
    ```bash
    npm run test:js
    ```
-   *Status saat ini:* **14 unit test lulus (0 gagal)** untuk menguji modul logika presentasi murni (`pilihan-massal.js` dan `absensi-form.js`). Wajib dijalankan saat menyentuh berkas di `resources/js`.
+   *Status saat ini:* **18 unit test lulus (0 gagal)** untuk menguji modul logika presentasi murni (`pilihan-massal.js` dan `absensi-form.js`). Wajib dijalankan saat menyentuh berkas di `resources/js`.
 
 ---
 
@@ -267,8 +267,8 @@ MyAbsen dilengkapi pengujian otomatis menyeluruh untuk menjamin keandalan aturan
 
 | Perintah | Deskripsi |
 |---|---|
-| `php artisan test` | Menjalankan seluruh test suite otomatis (392 test PHP). |
-| `npm run test:js` | Menjalankan unit test modul JavaScript murni (14 test JS). |
+| `php artisan test` | Menjalankan seluruh test suite otomatis (400 test PHP). |
+| `npm run test:js` | Menjalankan unit test modul JavaScript murni (18 test JS). |
 | `php vendor/bin/pint` | Merapikan format kode PHP (Laravel Pint). **Wajib dijalankan sebelum commit.** |
 | `php artisan migrate:fresh --seed` | Menghapus seluruh tabel dan mengulang instalasi database demo (Hanya untuk lokal/dev!). |
 | `php artisan config:clear` | Membersihkan cache konfigurasi (jalankan setiap kali mengubah file `.env`). |
@@ -291,6 +291,8 @@ Jalankan migrasi aman dan inisialisasi akun administrator tunggal:
 php artisan migrate --force
 php artisan db:seed --class=AdminSeeder --force
 ```
+
+> 🚀 **Deploy (VPS Docker Compose atau Render):** langkah di atas sudah dijalankan otomatis oleh `docker/entrypoint.sh`. Lihat [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 > ⚠️ **PERINGATAN KERAS:** **Jangan pernah menjalankan `migrate:fresh` di server produksi!** `migrate:fresh` menghapus permanen seluruh tabel dan histori absensi.  
 > 💡 **Proteksi Otomatis:** `DemoSeeder` secara otomatis menolak dieksekusi jika dijalankan pada environment `production` (`APP_ENV=production`).
@@ -368,7 +370,7 @@ Dokumentasi batasan teknis dan operasional untuk dipahami oleh pengelola sistem 
 6. **Hapus Permanen dan Antrean Latar Belakang:** Pada fase rilis ini, opsi hapus permanen dari menu Data Terhapus dan antrean ekspor latar belakang (`ShouldQueue`) sengaja tidak dibuat untuk menjaga kesederhanaan arsitektur dan mencegah kehilangan data histori absensi yang tidak disengaja.
 7. **Penggunaan di Ponsel:** Antarmuka Guru dan Siswa dioptimalkan sepenuhnya untuk ponsel (320px–412px). Halaman Admin untuk Master Data (Siswa, Guru, Kelas, Mapel, Jurusan, Jadwal) telah mengadopsi tabel transformatif bertumpuk di HP; namun halaman operasional admin lainnya (Laporan, Koreksi Absensi, Data Terhapus, Pengaturan Periode, Pergantian Periode) dioptimalkan untuk layar laptop/desktop, meski tetap dapat dibuka dan difungsikan di HP.
 8. **Cadangan Basis Data Terjadwal:** Sistem tidak menyediakan pencadangan basis data otomatis dari dalam aplikasi web. Administrator server wajib mengatur pencadangan (*database backup*) berkala terjadwal (misalnya melalui cron job `mysqldump`).
-9. **Panduan Deploy Produksi:** Dokumen petunjuk penerapan ke server hosting/VPS (`docs/DEPLOY.md`) sedang disiapkan menyusul.
+9. **Panduan Deploy Produksi:** Petunjuk penerapan ke VPS dengan Docker Compose (utama) dan Render (alternatif) tersedia di `docs/DEPLOY.md`.
 
 ---
 
@@ -396,6 +398,7 @@ Sebelum mulai mengembangkan kode, seluruh anggota tim dan AI Assistant wajib mer
 - [`docs/PANDUAN_ADMIN.md`](docs/PANDUAN_ADMIN.md) — Panduan pengguna lengkap untuk Administrator.
 - [`docs/PANDUAN_GURU.md`](docs/PANDUAN_GURU.md) — Panduan pengguna ringkas untuk Dewan Guru.
 - [`docs/PANDUAN_SISWA.md`](docs/PANDUAN_SISWA.md) — Panduan pengguna untuk Siswa.
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) — Panduan deploy ke VPS (Docker Compose + HTTPS otomatis) dan Render, serta checklist `.env` produksi.
 
 ---
 

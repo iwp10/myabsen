@@ -8,7 +8,7 @@ Cara pakai:
 
 ## Ringkasan
 
-MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan Siswa: otentikasi fleksibel (Username/NIP/NIS), dashboard responsif berbasis font Inter dan Tabler Icons, presensi cepat default Hadir, manajemen sesi dengan jendela koreksi 7 hari, riwayat guru dua tingkat, ekspor Excel multi-sheet matriks pertemuan (P1..Pn), ekspor PDF resmi, serta perlindungan integritas histori absensi dengan **392 automated test PHP (2627 assertions)** dan **14 test JavaScript** lulus (PASS).
+MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan Siswa: otentikasi fleksibel (Username/NIP/NIS), dashboard responsif berbasis font Inter dan Tabler Icons, presensi cepat default Hadir, manajemen sesi dengan jendela koreksi 7 hari, riwayat guru dua tingkat, ekspor Excel multi-sheet matriks pertemuan (P1..Pn), ekspor PDF resmi, serta perlindungan integritas histori absensi dengan **400 automated test PHP (2691 assertions)** dan **18 test JavaScript** lulus (PASS).
 
 | Fase | Isi | Penanggung jawab | Branch | Status |
 |---|---|---|---|---|
@@ -91,10 +91,10 @@ MyAbsen telah menyelesaikan seluruh fitur inti MVP untuk role Admin, Guru, dan S
 - [x] Notifikasi ganti password ramah pengguna (banner hijau sukses dengan auto-dismiss, banner merah gagal dengan highlight kolom, pengalihan pengguna must_change_password ke dashboard role-nya) (AB-10)
 - [x] Penguatan keamanan sesi dan logout: header anti-cache no-store pada seluruh halaman terautentikasi (mencegah akses via tombol Back setelah logout), logout idempotent tanpa 419/500 bagi guest, penanganan global TokenMismatchException (419) dengan pesan ramah, dan view error 419 terpadu
 - [x] Halaman galat sistem mandiri berbahasa Indonesia (403, 404, 419, 500, 503 dengan fallback style)
-- [ ] Checklist `.env` produksi
-- [ ] `docs/DEPLOY.md`
-- [ ] Penyiapan hosting / VPS server produksi
-- [ ] Konfigurasi cadangan basis data terjadwal (cron job `mysqldump`)
+- [x] Checklist `.env` produksi (lihat `docs/DEPLOY.md`)
+- [x] `docs/DEPLOY.md` (VPS via Docker Compose: app + MySQL + Caddy HTTPS; alternatif Render)
+- [x] Penyiapan hosting / VPS server produksi (VPS Ubuntu 24.04, swap, Docker, firewall)
+- [x] Konfigurasi cadangan basis data terjadwal (cron job `mysqldump` via `docker/backup-db.sh`)
 - [ ] Uji coba lingkungan produksi dengan `APP_DEBUG=false` dan `php artisan optimize`
 - [ ] Pelaksanaan deploy ke server produksi
 - [ ] Penginputan data asli sekolah (Jurusan, Kelas, Mapel, Guru, Siswa, Jadwal Pelajaran)
@@ -233,10 +233,14 @@ Tulis satu baris per catatan dengan format: `tanggal | fase | catatan`.
 2026-10-24 | 3,11 | feat: pembaruan tampilan mobile master data admin Tahap 2A (Siswa, Guru, Kelas, Mapel, Jurusan, Jadwal) mencakup daftar, filter-bar 1 kolom, form create & edit, SATU markup tabel-menjadi-kartu (responsive-stack-table dengan data-label), bilah x-ui.pilih-semua di HP, floating bottom action bar dengan safe-area, helper badge Ui::badgeHari & Ui::badgeSemester, penegak R1-R6 diperluas ke 18 view admin, serta penegak baru R7 (tabel bertumpuk) dan R8 (anti-duplikasi checkbox) (seluruh 379 test PHP dan 10 test JS PASS).
 2026-10-24 | 4,5,11 | feat: rancang ulang pengalaman mobile untuk role Guru dan Siswa (layar 320px–412px): bilah navigasi bawah x-ui.bottom-nav (Ui::bottomNavLinks(), safe-area, auto-hide di form absensi), panel filter lipat x-ui.filter-panel dengan chip aktif, segmented status form absensi x-ui.segmented-status 4 radio ramah jempol, ringkasan sticky x-ui.ringkasan-sticky dan tombol Semua Hadir (modul murni JS absensi-form.js + unit test Node), accordion jadwal mingguan & koreksi per hari, peremajaan 8 view guru & siswa bebas geser horizontal, penegak R9 & R10 di TampilanKonsistenTest, serta feature test GuruSiswaMobileTest.
 2026-10-25 | 4,5,11 | fix: koreksi tiga bug mobile guru & siswa (feat/mobile-guru-siswa): (1) kelengkapan 21 pustaka ikon x-ui.icon (penanganan exception di testing dan fallback lingkaran netral di produksi) dan pembuatan komponen x-ui.back-button untuk seluruh halaman turunan; (2) eliminasi escape ganda entitas HTML (&RARR;, &rarr;, dll.) di {{ }} dan prop komponen diganti Unicode/ikon, disertai penegak baru R11 dan test render bebas escape ganda; (3) standarisasi tombol status absensi kata penuh ("Hadir", "Izin", "Sakit", "Alpa") pada x-ui.segmented-status (grid 2 di <360px dan 4 di >=360px) serta ringkasan melekat x-ui.ringkasan-sticky; seluruh 392 test PHP dan 14 test JS PASS.
+<<<<<<< HEAD
 2026-12-07 | 12 | feat: Tahap 1 grafik kehadiran dashboard admin (dokumen PRD AB-15, method agregasi AbsensiService::getDataGrafikKehadiranAdmin memakai ulang AB-07 dan Ui::namaBulanIndo dengan 1 query agregat per kebutuhan tanpa N+1, pengiriman variabel dari Admin\DashboardController, serta pengujian service dan akses dashboard; tanpa perubahan view, Chart.js, migrasi, atau route baru).
 2026-12-07 | 12 | feat: Tahap 2 grafik kehadiran dashboard admin (pasang chart.js ^4.6.3 tree-shaken & dynamic import, pemetaan warna WCAG di resources/js/grafik-warna.js, logika murni + 6 unit test JS di resources/js/tests/grafik-kehadiran.test.js, komponen dapat-pakai-ulang x-ui.grafik-kehadiran dengan legenda HTML, tabel sr-only, MutationObserver tema gelap, prefers-reduced-motion, dan empty state di admin/dashboard.blade.php, serta token grafik di docs/DESAIN.md).
 2026-12-07 | 13 | feat: Tahap 1 grafik kehadiran dashboard guru & siswa (dokumen PRD AB-16, helper pembangun komposisi/tren bersama di AbsensiService, method getDataGrafikKehadiranGuru periode aktif + per_kelas_mapel dan getDataGrafikKehadiranSiswa semua periode selaras getRingkasanKehadiranSiswa, pengiriman $grafikKehadiran dari Guru\AbsensiController::dashboard & Siswa\DashboardController::dashboard, serta test isolasi/performa/akses; tanpa perubahan view, migrasi, atau route baru).
 2026-12-07 | 13 | feat: Tahap 2 grafik kehadiran dashboard guru & siswa (perluasan komponen dapat-pakai-ulang x-ui.grafik-kehadiran & modul JS dengan jenis batang_horizontal tanpa warna status baru, pemasangan 3 grafik di bagian bawah dashboard guru dengan badge Perlu perhatian dan 2 grafik semua periode di dashboard siswa, pembaruan token batang horizontal di docs/DESAIN.md, serta feature test dan unit test JS).
+=======
+2026-11-01 | 4,11 | feat: penambahan tombol tindakan massal "Semua Alpa" di samping "Semua Hadir" pada bilah ringkasan sticky form absensi guru (x-ui.ringkasan-sticky), fungsi bersama setSemuaStatus di resources/js/absensi-form.js, konfirmasi dua langkah di tempat yang menyebut jumlah siswa terdampak, fokus ramah keyboard & Esc, pengumuman aria-live, penegasan server sumber kebenaran (perubahan baru tersimpan setelah Simpan), serta penambahan unit test JS dan feature test (400 test PHP dan 18 test JS PASS).
+>>>>>>> origin/main
 
 ## Backlog teknis (belum dikerjakan)
 
