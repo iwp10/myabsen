@@ -127,10 +127,48 @@
                 </x-ui.stat-card>
             </div>
 
-            <!-- Ruang pemisah untuk area grafik pada pengembangan berikutnya -->
-            <div class="pt-4 sm:pt-6">
-                <!-- Aksi Cepat (Quick Actions) -->
-                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-6 shadow-xs border-2 border-slate-300 dark:border-slate-600">
+            <!-- Grafik Kehadiran Periode Aktif -->
+            <section aria-labelledby="judul-grafik-kehadiran" class="space-y-4">
+                <div>
+                    <h2 id="judul-grafik-kehadiran" class="text-lg font-bold text-slate-900 dark:text-white">
+                        Grafik Kehadiran
+                    </h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        Ringkasan periode {{ $activePeriode['semester'] }} {{ $activePeriode['tahun_ajaran'] }}.
+                    </p>
+                </div>
+
+                @if ($grafikKehadiran['is_kosong'])
+                    <x-ui.grafik-kehadiran
+                        jenis="garis"
+                        judul="Kehadiran per Bulan"
+                        :subjudul="'Periode ' . $activePeriode['semester'] . ' ' . $activePeriode['tahun_ajaran']"
+                        :data="$grafikKehadiran"
+                        empty-title="Belum ada data kehadiran"
+                        empty-message="Grafik akan tampil setelah guru mencatat absensi pada periode aktif."
+                    />
+                @else
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <x-ui.grafik-kehadiran
+                            jenis="garis"
+                            judul="Kehadiran per Bulan"
+                            :subjudul="'Periode ' . $activePeriode['semester'] . ' ' . $activePeriode['tahun_ajaran']"
+                            :data="$grafikKehadiran"
+                            class="lg:col-span-2"
+                        />
+                        <x-ui.grafik-kehadiran
+                            jenis="donut"
+                            judul="Komposisi Status"
+                            :subjudul="number_format($grafikKehadiran['komposisi']['total'], 0, ',', '.') . ' catatan absensi'"
+                            :data="$grafikKehadiran"
+                            class="lg:col-span-1"
+                        />
+                    </div>
+                @endif
+            </section>
+
+            <!-- Aksi Cepat (Quick Actions) -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-6 shadow-xs border-2 border-slate-300 dark:border-slate-600">
                     <div class="flex items-center justify-between pb-4 border-b-2 border-slate-200 dark:border-slate-700">
                         <div>
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white">
@@ -236,7 +274,6 @@
                         </a>
                     </div>
                 </div>
-            </div>
 
         </div>
     </div>

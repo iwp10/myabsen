@@ -70,6 +70,10 @@ test('admin can access dashboard and view master data statistics', function () {
     $response->assertDontSee('text-amber-600');
     $response->assertSee('<h2 class="text-lg font-bold text-slate-900 dark:text-white">', false);
     $response->assertSee('<h3 class="mt-3 text-sm font-bold', false);
+    // Saat belum ada catatan absensi: seksi Grafik Kehadiran menampilkan empty state tanpa canvas
+    $response->assertSee('Grafik Kehadiran');
+    $response->assertSee('Belum ada data kehadiran');
+    $response->assertDontSee('<canvas', false);
     $response->assertSee(route('admin.laporan.index'));
     $response->assertSee(route('admin.siswa.index'));
 });
@@ -131,6 +135,19 @@ test('admin dashboard mengirim data grafikKehadiran periode aktif ke view', func
             && $grafik['tren'][0]['persen'] === 50.0
             && $grafik['tren'][0]['jumlah_catatan'] === 2;
     });
+
+    // Memastikan seksi grafik, heading h2/h3, canvas aksesibel, legenda HTML, dan tabel sr-only tampil
+    $response->assertSee('<h2 id="judul-grafik-kehadiran" class="text-lg font-bold text-slate-900 dark:text-white">', false);
+    $response->assertSee('Grafik Kehadiran');
+    $response->assertSee('Ringkasan periode Ganjil 2026/2027.');
+    $response->assertSee('Kehadiran per Bulan');
+    $response->assertSee('Komposisi Status');
+    $response->assertSee('<canvas x-ref="canvas" role="img"', false);
+    $response->assertSee('<table class="sr-only">', false);
+    $response->assertSee('September 2026');
+    $response->assertSee('50%');
+    $response->assertSee('1 (50%)');
+    $response->assertDontSee('Belum ada data kehadiran');
 });
 
 test('guru cannot access admin dashboard', function () {

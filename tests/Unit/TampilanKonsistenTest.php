@@ -48,6 +48,7 @@ class TampilanKonsistenTest extends TestCase
             'resources/views/components/ui/filter-panel.blade.php',
             'resources/views/components/ui/segmented-status.blade.php',
             'resources/views/components/ui/ringkasan-sticky.blade.php',
+            'resources/views/components/ui/grafik-kehadiran.blade.php',
             'resources/views/profile/edit.blade.php',
             'resources/views/profile/partials/update-password-form.blade.php',
             'resources/views/errors/403.blade.php',

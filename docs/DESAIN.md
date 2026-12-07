@@ -354,3 +354,27 @@ Semua pasangan warna teks dan elemen UI di atas **100% LULUS** standar WCAG AA (
     - **R11 (Anti-Escape Ganda Entitas HTML)**: Menjamin tidak ada entitas HTML (`&rarr;`, `&bull;`, `&times;`, `&amp;`) di dalam interpolasi Blade `{{ ... }}` dan string prop komponen di seluruh views Blade, melainkan memakai karakter Unicode asli atau komponen `<x-ui.icon>`.
     - **Cakupan Berkas Penegak**: Meliputi seluruh layout (`app.blade.php`, `navigation.blade.php`), komponen bersama (`alert`, `confirm-modal`, `sidebar-link`, `x-ui.*`), autentikasi (`login.blade.php`), tiga dashboard (`admin`, `guru`, `siswa`), seluruh halaman guru (`jadwal`, `absensi`, `koreksi_absensi`, `riwayat`, `riwayat_detail`), seluruh halaman siswa (`jadwal`, `mapel`, `riwayat`, `riwayat_mapel`), profil (`profile/edit.blade.php`, `profile/partials/update-password-form.blade.php`), halaman galat (`errors/403.blade.php`, `errors/503.blade.php`), komponen Breeze pendukung (`text-input`, `input-label`, `input-error`, `dropdown`, `dropdown-link`, `modal`), serta seluruh 18 view master data admin (`admin/siswa/**`, `admin/guru/**`, `admin/kelas/**`, `admin/mapel/**`, `admin/jurusan/**`, `admin/jadwal/**`).
     - **Pengujian Ikon**: Memastikan setiap ikon yang dipanggil di views terdaftar di pustaka `$supportedIcons` (21 ikon Tabler), melempar `InvalidArgumentException` saat testing/lokal, dan merender fallback netral di produksi.
+
+---
+
+## 8. Token Warna & Komponen Grafik Kehadiran
+
+Pemetaan warna grafik dipusatkan di `resources/js/grafik-warna.js` (`PALET_GRAFIK`, `ambilPaletTema`) dan digunakan oleh komponen dapat-pakai-ulang `<x-ui.grafik-kehadiran>` (`resources/views/components/ui/grafik-kehadiran.blade.php`). Seluruh segmen non-teks memenuhi kontras minimal **3:1** (WCAG 1.4.11) terhadap latar kartu (`#ffffff` terang / `#0f172a` gelap), dan teks sumbu memenuhi **>= 4.5:1** (WCAG AA).
+
+| Elemen Grafik | Mode Terang (di atas `#ffffff`) | Rasio Terang | Mode Gelap (di atas `#0f172a`) | Rasio Gelap | Catatan |
+|---|---|---|---|---|---|
+| **Segmen Hadir** | `emerald-600` (`#059669`) | **3.77:1** | `emerald-400` (`#34d399`) | **9.29:1** | Selaras token status Hadir. |
+| **Segmen Izin** | `blue-600` (`#2563eb`) | **5.17:1** | `blue-400` (`#60a5fa`) | **7.02:1** | Selaras token status Izin. |
+| **Segmen Sakit** | `amber-600` (`#d97706`) | **3.19:1** | `amber-400` (`#fbbf24`) | **10.69:1** | Selaras token status Sakit. |
+| **Segmen Alpa** | `red-600` (`#dc2626`) | **4.83:1** | `red-400` (`#f87171`) | **6.45:1** | Selaras token status Alpa. |
+| **Garis Tren (Netral)** | `slate-700` (`#334155`) | **10.35:1** | `slate-200` (`#e2e8f0`) | **14.48:1** | Netral, bukan warna status; tanpa area fill dan tanpa gradien. |
+| **Teks Sumbu** | `slate-600` (`#475569`) | **7.58:1** | `slate-300` (`#cbd5e1`) | **12.02:1** | Sumbu persen tetap 0% sampai 100%. |
+| **Garis Grid** | `slate-200` (`#e2e8f0`) | Dekoratif | `slate-700` (`#334155`) | Dekoratif | Garis bantu horizontal tipis. |
+| **Batas Segmen Donut** | `#ffffff` (2px) | Pemisah | `#0f172a` (2px) | Pemisah | Mengikuti latar kartu `<x-ui.card>`. |
+| **Tooltip** | Latar `#0f172a`, teks `#ffffff` | **16.63:1** | Latar `#1e293b`, teks `#f8fafc` | **13.08:1** | Berbahasa Indonesia (persen dan jumlah catatan). |
+
+Aturan aksesibilitas dan pemuatan grafik:
+- **Jangan andalkan warna saja**: legenda dirender sebagai HTML (label + jumlah + persen), `<canvas>` diberi `role="img"` dan `aria-label`, serta disediakan `<table class="sr-only">` berisi data lengkap.
+- **Mode gelap & reduced motion**: perubahan class `dark` pada `<html>` diamati dengan `MutationObserver` untuk menggambar ulang grafik; `prefers-reduced-motion: reduce` menonaktifkan animasi.
+- **Pemuatan hemat bundel**: Chart.js didaftarkan per komponen seperlunya (bukan `registerables` penuh) dan dimuat secara dinamis (`import()`) hanya saat `<x-ui.grafik-kehadiran>` terpasang dengan data tidak kosong.
+- **State kosong**: saat belum ada data, tampilkan `<x-ui.empty-state>` pendek tanpa `<canvas>` dan tanpa angka karangan.
