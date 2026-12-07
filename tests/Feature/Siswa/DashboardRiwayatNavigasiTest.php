@@ -166,3 +166,25 @@ test('AB-08: siswa lain tidak bisa melihat data riwayat kehadiran siswa ini', fu
     $res->assertSee('Menampilkan 0 catatan alpa');
     $res->assertDontSee('Catatan 2026-09-07');
 });
+
+test('temuan 19: chip filter bulan di riwayat siswa menampilkan nama bulan dan tahun dari format Y-m termasuk bulan luar semester', function () {
+    // 1. Bulan dalam semester Ganjil (2026-09) dengan periode=semua
+    $resSep = $this->actingAs($this->userSiswa1)->get(route('siswa.riwayat', [
+        'tab' => 'semua',
+        'bulan' => '2026-09',
+        'periode' => 'semua',
+    ]));
+    $resSep->assertStatus(200);
+    $resSep->assertSee('Bulan: September 2026');
+    $resSep->assertDontSee('<span>Bulan: </span>', false);
+
+    // 2. Bulan di luar 6 bulan semester Ganjil (2026-05 -> Mei 2026) tetap tampil benar di chip dan dropdown
+    $resLuar = $this->actingAs($this->userSiswa1)->get(route('siswa.riwayat', [
+        'tab' => 'semua',
+        'bulan' => '2026-05',
+    ]));
+    $resLuar->assertStatus(200);
+    $resLuar->assertSee('Bulan: Mei 2026');
+    $resLuar->assertSee('value="2026-05"', false);
+    $resLuar->assertSee('Mei 2026');
+});

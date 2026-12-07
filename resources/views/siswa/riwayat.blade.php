@@ -15,9 +15,9 @@
             ];
         }
         if (request()->filled('bulan')) {
-            $namaBulan = \App\Support\Ui::namaBulanIndo((int) request('bulan'));
+            $labelBulan = \App\Support\Ui::labelBulanDariYm((string) request('bulan'));
             $activeFilters['bulan'] = [
-                'label' => 'Bulan: ' . $namaBulan,
+                'label' => 'Bulan: ' . $labelBulan,
                 'clear_url' => route('siswa.riwayat', array_filter(request()->except('bulan'))),
             ];
         }

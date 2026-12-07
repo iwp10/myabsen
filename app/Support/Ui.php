@@ -310,6 +310,28 @@ class Ui
     }
 
     /**
+     * Mengubah nilai bulan berformat YYYY-MM (misalnya "2026-09") menjadi label
+     * Bahasa Indonesia (misalnya "September 2026") memakai namaBulanIndo().
+     * Jika format tidak valid atau angka bulan di luar 01..12, kembalikan nilai aslinya.
+     */
+    public static function labelBulanDariYm(string $ym): string
+    {
+        $trimmed = trim($ym);
+
+        if (! preg_match('/^(\d{4})-(\d{2})$/', $trimmed, $matches)) {
+            return $ym;
+        }
+
+        $namaBulan = self::namaBulanIndo((int) $matches[2]);
+
+        if ($namaBulan === '') {
+            return $ym;
+        }
+
+        return $namaBulan.' '.$matches[1];
+    }
+
+    /**
      * Membentuk daftar 6 bulan pada periode terpilih (Ganjil: Juli-Desember tahun pertama,
      * Genap: Januari-Juni tahun kedua) secara murni tanpa query database.
      * Jika ada bulan terpilih valid di luar 6 bulan itu, tambahkan agar opsi tidak hilang.

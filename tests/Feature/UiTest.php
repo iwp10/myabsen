@@ -98,6 +98,19 @@ test('Ui::badgeSemester membedakan ganjil dan genap dengan varian dark:', functi
     expect($genap)->toContain('dark:');
 });
 
+test('Ui::labelBulanDariYm mengubah format Y-m valid ke label Indonesia dan mempertahankan nilai tidak valid', function () {
+    expect(Ui::labelBulanDariYm('2026-09'))->toBe('September 2026');
+    expect(Ui::labelBulanDariYm('2026-01'))->toBe('Januari 2026');
+    expect(Ui::labelBulanDariYm('2025-12'))->toBe('Desember 2025');
+    expect(Ui::labelBulanDariYm('2027-05'))->toBe('Mei 2027');
+
+    // Format tidak valid atau bulan di luar 01..12 mengembalikan nilai asli (bukan string kosong)
+    expect(Ui::labelBulanDariYm('2026-00'))->toBe('2026-00');
+    expect(Ui::labelBulanDariYm('2026-13'))->toBe('2026-13');
+    expect(Ui::labelBulanDariYm('2026'))->toBe('2026');
+    expect(Ui::labelBulanDariYm('bukan-bulan'))->toBe('bukan-bulan');
+});
+
 test('Ui::tombol menyediakan varian primary, secondary, dan danger dengan min-h 44px, focus ring 4, dan varian dark:', function () {
     $primary = Ui::tombol('primary');
     $secondary = Ui::tombol('secondary');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <title>Rekap Absensi</title>
@@ -92,7 +92,7 @@
                     <td>
                         {{ $row->nama_siswa }}
                         @if(!empty($row->is_nonaktif))
-                            <span style="font-size: 10px; color: #6b7280;">(nonaktif)</span>
+                            <span style="font-size: 10px; color: #475569;">(nonaktif)</span>
                         @endif
                     </td>
                     <td class="text-center">{{ $row->nama_kelas }}</td>

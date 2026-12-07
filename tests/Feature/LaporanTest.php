@@ -101,6 +101,32 @@ test('view pdf menampilkan periode dengan benar dan tidak berulang', function ()
     $view->assertSee('TA 2026/2027 Semester Ganjil');
 });
 
+test('temuan 34: view laporan pdf memakai lang id dan warna slate-600 untuk penanda siswa nonaktif', function () {
+    $barisNonaktif = (object) [
+        'nis' => '1002',
+        'nama_siswa' => 'Siswa Nonaktif',
+        'is_nonaktif' => 1,
+        'nama_kelas' => 'X TKJ 1',
+        'nama_mapel' => 'Matematika',
+        'hadir' => 3,
+        'izin' => 0,
+        'sakit' => 0,
+        'alpa' => 1,
+        'total_sesi' => 4,
+    ];
+
+    $view = $this->view('laporan.pdf', [
+        'data' => collect([$barisNonaktif]),
+        'filters' => ['tahun_ajaran' => '2026/2027', 'semester' => 'Ganjil'],
+        'periode' => 'TA 2026/2027 Semester Ganjil',
+    ]);
+
+    $view->assertSee('<html lang="id">', false);
+    $view->assertSee('color: #475569;', false);
+    $view->assertSee('(nonaktif)');
+    $view->assertDontSee('#6b7280', false);
+});
+
 test('filter tidak valid ditolak dengan error validasi', function () {
     // 1. kelas_id tidak ada di database
     $resKelas = $this->actingAs($this->admin)
